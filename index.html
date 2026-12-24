@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="ma-reader" content="ma-public-1">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ElOOkiQceqwk/kVB57y/FSEQJsGIkEdxXYqJDIGJydE='; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-j1HonIFYwjDi0Ciiji1QKRNQ88DIgrI14soyX/UeBYU='; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="same-origin">
 <title>并购案例库 · 案例研究与创新图谱</title>
 <style>:root{color-scheme:light;--ink:#17263e;--mute:#647389;--lighter:#8b96a8;--line:#e2e7ee;--blue:#245ed5;--soft:#eef4ff;--deep:#111f36;--bg:#f5f7fa;--tone:#346fdb;--dark:#225ac7;--tint:#eaf2ff;--r:15px;--shadow:0 2px 4px #233c6205,0 5px 15px #233c6203}
@@ -1560,6 +1560,16 @@ body:has(.caseReader) #foot{background:white}
 }
 
 </style>
+<style>
+#mast .teamEntry,#teamEntry{display:inline-flex;align-items:center}
+#mast .teamEntry{gap:6px;color:#1b50a2;background:#edf3fc;border:1px solid #d9e5f7;padding:0 12px;height:35px;border-radius:9px;white-space:nowrap;text-decoration:none;font-size:14px;font-weight:560;cursor:pointer}
+#mast .teamEntry:hover{color:#133f86;background:#e1edff}
+@media(min-width:861px) and (max-width:1240px){#mast .headinner{gap:24px}#mast .tools{gap:14px}#mast .lookupBtn kbd,#mast .tools>i{display:none}#mast nav{gap:17px}}
+@media(max-width:1000px){#mast .readerBook>span,#mast .lookupBtn>span{display:none}#mast .teamEntry{padding:0 9px}}
+@media(max-width:540px){#mast .tools{gap:13px}#mast .teamEntry{font-size:13px;height:32px}#mast .teamEntry svg{display:none}}
+@media(max-width:380px){#mast .tools{gap:9px}#mast .brand{font-size:16px}#mast .teamEntry{padding-inline:6px}#mast .readerBook b{display:none}}
+
+</style>
 </head>
 <body>
 <header id="mast"></header>
@@ -2116,7 +2126,7 @@ function shell(){
  const here=['study','discover'].includes(origin)?origin:'home';
  const pages=modeOptions.slice(0,3).map(([id,,t])=>btn('nav:'+id,t,'navbtn '+(here===id?'active':''),here===id?'aria-current="page"':'')).join('');
  const searchBox=btn('search',icon('Search',17)+'<span>搜索案例</span><kbd>⌘ K</kbd>','lookupBtn','aria-label="搜索案例和条款"');
- $('#mast').innerHTML='<div class="wrap headinner">'+btn('nav:study',logo+'<span>并购案例库</span>','brand')+'<nav aria-label="主导航">'+pages+'</nav><div class="tools">'+searchBox+'<i></i>'+btn('openShelf',bookLabel(),'readerBook','aria-label="讲解清单"')+'</div></div>';
+ $('#mast').innerHTML='<div class="wrap headinner">'+btn('nav:study',logo+'<span>并购案例库</span>','brand')+'<nav aria-label="主导航">'+pages+'</nav><div class="tools">'+searchBox+'<i></i>'+btn('openShelf',bookLabel(),'readerBook','aria-label="讲解清单"')+'<a id="tm-login" class="teamEntry" rel="noreferrer" href="https://ma-cases-joedeng.realjoedengigo.chatgpt.site/" aria-label="团队登录">'+icon('Users',17)+'<span>团队登录</span></a>'+'</div></div>';
  $('#foot').innerHTML='<div class="wrap end"><span>'+btn('data',icon('Database',15)+'数据说明 · 只读讲解','pgFoot')+'</span><span>'+esc(rawDate())+'</span></div>';
 }
 function sectionNav(){
@@ -4326,6 +4336,54 @@ function casePickerRows(term=''){
  return filtered.map(({c,card})=>btn('readCase:'+c.id,'<span><b>'+esc(card.pair.join(' × '))+'</b><small>'+esc(card.headline)+'</small></span>'+icon(c===currentStudy?.c?'Check':'ArrowUpRight',16),'readerPick',c===currentStudy?.c?'aria-current="true"':'')).join('')||'<p class="readerNotFound">没有匹配的精选案例，可到数据库搜索全部交易。</p>';
 }
 
+// Position markers within the public reader only. All persisted strings are data,
+// never CSS selectors, markup, commands, or form values.
+const maPinEngine=(()=>{
+ const trim=(s,n)=>String(s||'').replace(/\s+/g,' ').trim().slice(0,n).replace(/[\uD800-\uDBFF]$/,'').trimEnd();
+ const code=c=>c?trim(txt(c.annual?.[0])||short(c),40):'';
+ const enc=encodeURIComponent;
+ const page=(key,title,url)=>({key:trim(key,200),title:trim(title,120),url:url.length<=400?url:'/'});
+ const sectionName=k=>topics[k]?.[0]||'交易速览';
+ const slideID=d=>d?.study?'s'+d.study.i:d?.fromTax?'a'+d.k:d?'t'+d.k+'-'+trim(d.tag||d.title,32):'end';
+ function context(){
+   if(mode==='study'&&currentStudy){
+     const it=currentStudy,tab=editorialState.reading,figure=it.rq?editorialState.figure:'';
+     const label=readingTabs(it).find(t=>t[0]===tab)?.[1]||'案例研究';
+     return page(['study',it.key,tab,figure].join(':'),[short(it.c),label,figure&&(figure==='cash'?'资金流向':'持股结构')].filter(Boolean).join(' · '),studyPath(it));
+   }
+   if(mode==='detail'&&current()){
+     const c=current(),id=code(c);
+     return page('detail:'+id+':'+section,short(c)+' · '+sectionName(section),'?case='+enc(id)+'&sec='+section);
+   }
+   if(mode==='lesson'&&lecture){
+     const {c,d}=lecture.pages[lecture.index],id=code(c),step=slideID(d);
+     if(!c)return page('lesson:end','讲解 · 两案小结','?view=desk&slide=end');
+     return page('lesson:'+id+':'+step+(d.fromTax?':'+txState.index:''),'讲解 · '+short(c)+' · '+(d.title||d.tag||sectionName(d.k)),
+       '?lecture='+enc(id)+'&slide='+enc(step)+(d.fromTax?'&group='+txState.index:''));
+   }
+   if(mode==='discover'){
+     const s=txState,id=code(activeDetail?.c);
+     return page(['atlas',s.k,s.index,s.view,s.base,s.subset,id].join(':'),
+       ['创新图谱',activeMap?.name,activeGroup?.name,activeDetail&&short(activeDetail.c)].filter(Boolean).join(' · '),
+       '?view=atlas&dim='+s.k+'&group='+s.index+'&type='+s.view+'&base='+s.base+'&sample='+s.subset+'&deal='+enc(id));
+   }
+   if(mode==='compare'){
+     const [left,right]=pair.map(n=>code(record(n)));
+     return page(['compare',compareK,left,right].join(':'),'条款对比 · '+(compareK==='all'?'全部环节':sectionName(compareK)),
+       '?view=compare&sec='+compareK+'&left='+enc(left)+'&right='+enc(right));
+   }
+   const label=modeOptions.find(t=>t[0]===mode)?.[2]||'案例研究';
+   const num=resultPages.get(mode)?.page||1;
+   const slug=mode==='home'?'database':mode;
+   return page(slug+(mode==='home'?':'+view:''),label+(num>1?' · 第 '+num+' 页':''),
+     mode==='study'?'/':'?view='+slug+(mode==='home'?'&layout='+view:'')+(num>1?'&p='+num:''));
+ }
+ return {context};})();
+if(typeof window.addEventListener==='function')window.addEventListener('click',e=>{
+ const el=e.target.closest?.('#tm-login');if(!el||!libraryReady)return;
+ const route=maPinEngine.context().url;
+ el.search=route.startsWith('?')?route:'';
+},true);
 const publicReady=openPublicReader();
 
 </script>
