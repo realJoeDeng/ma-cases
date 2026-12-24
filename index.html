@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="ma-reader" content="ma-public-1">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-qpzY3dvdgExD1UNvK9mcTd18D31UI2zZmdbgNVBySSY='; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-dmzh+nyCzgoFALrnplI8WRxd+DDiHgenMDEE5nUOUMY='; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="same-origin">
 <title>并购案例库 · 交易创新与案例讲解</title>
 <style>:root{color-scheme:light;--ink:#17263e;--mute:#647389;--lighter:#8b96a8;--line:#e2e7ee;--blue:#245ed5;--soft:#eef4ff;--deep:#111f36;--bg:#f5f7fa;--tone:#346fdb;--dark:#225ac7;--tint:#eaf2ff;--r:15px;--shadow:0 2px 4px #233c6205,0 5px 15px #233c6203}
@@ -1108,6 +1108,186 @@ button.jumpbtn{font-size:15px}
 @media(max-width:600px){.publicSummary{gap:10px;font-size:12px}.publicSummary>span:last-child{padding-left:10px}}
 @media(min-width:920px){.levelOne{min-height:clamp(34px,calc((100dvh - 318px)/12 - 2px),47px)}}
 </style>
+<style>/* Three levels share a single selection. */
+:root{--tx-blue:#2358bb;--tx-ink:#162a45;--tx-muted:#607287;--tx-line:#e0e7f0;--tx-pale:#f1f6fd}
+#main:has(.txDiscover){padding:clamp(18px,3vh,36px) 0 26px}
+body:has(.txDiscover) .wrap{max-width:1410px;width:94%}
+.txDiscover{color:var(--tx-ink);line-height:1.55}
+.txTop,.txTop p,.txModes,.txToolbar,.txFilter,.txRail header,.txScale,.txScale>div,.txTitle h2,.txExTitle h2,.txChoices,.txOp,.txPager,.txLinks,.txStory footer,.txHeroHead,.txFeature.compact{display:flex;align-items:center}
+.txTop{gap:18px;margin-bottom:20px}
+.txTop>div:first-child{flex:auto}
+.txTop h1{font-size:clamp(24px,2vw,31px);letter-spacing:-.035em}
+.txTop p{color:var(--tx-muted);font-size:13px;gap:11px;margin-top:4px}
+.txTop p i{background:#b4c1d1;width:3px;height:3px;border-radius:50%}
+.txTop p b{color:var(--tx-ink)}
+.txModes{background:#e9edf3;padding:4px;border-radius:10px;gap:2px}
+.txMode,.txBase{color:#52667f;white-space:nowrap;justify-content:center;border-radius:7px;height:33px;padding:0 16px;font-weight:530}
+.txMode:hover,.txBase:hover{color:var(--tx-blue)}
+.txMode[aria-pressed=true],.txBase[aria-pressed=true]{background:white;color:#1a3f79;box-shadow:0 1px 4px #162b4921;font-weight:620}
+.txDiscover .txShelf{height:41px}
+.txShell,.txStory,.txFeature{background:#fff;border:1px solid #dce4ee;border-radius:16px;box-shadow:0 4px 18px #253b5f05;overflow:hidden}
+.txToolbar{border-bottom:1px solid var(--tx-line);padding:12px 20px;gap:22px}
+.txQuery{width:clamp(310px,34%,460px)}
+.txQuery .search{border:1px solid #dbe3ee;border-radius:9px;width:100%;height:37px;max-width:none;min-width:0;box-shadow:none;background:#f7f9fc;font-size:14px}
+.txQuery .search:focus-within{border-color:#80a7e7;background:white}
+.txQuery .search input{width:100%;min-width:0}
+.txFilter,.txChoices{gap:7px;flex-wrap:wrap}
+.txPill{font-size:13px;border-radius:7px;line-height:1.4;min-height:30px;padding:5px 11px;color:#4f6078;white-space:nowrap;background:#f4f6f9}
+.txPill:hover,.txDim:not(:disabled):hover,.txItem:hover,.txBar:hover,.txStory:hover{background:#f4f8fd}
+.txPill[aria-pressed=true],.txDim[aria-pressed=true]{background:#e5eefd;color:#194eac;font-weight:630}
+.txLink,.txCompare{font-weight:540;font-size:13px;color:var(--tx-blue);gap:5px}
+.txLink:hover,.txCompare:hover{text-decoration:underline;text-underline-offset:4px}
+.txLink:disabled,.txDim:disabled{opacity:.45;cursor:default;text-decoration:none}
+.txInfo{margin-left:auto;color:var(--tx-muted)}
+#txPanel{display:grid;grid-template-columns:clamp(177px,15vw,225px) minmax(327px,.9fr) minmax(410px,1.1fr);min-height:536px}
+#txPanel>*{min-width:0}
+.txRail{background:#f7f9fc;padding:23px 12px 18px;border-right:1px solid var(--tx-line)}
+.txRail header,.txOver,.txEyebrow,.txFeature small{color:#637794;letter-spacing:.06em;font-size:12px;font-weight:620}
+.txRail header{justify-content:space-between;padding:0 13px 11px}
+.txDim{width:100%;gap:10px;padding:0 12px;border-radius:8px;height:clamp(40px,4.8vh,47px);color:#344861;white-space:nowrap}
+.txDim svg{color:#6983a4}
+.txDim span{flex:auto}
+.txDim b{font-size:13px;font-weight:520;color:var(--tx-muted)}
+.txDim[aria-pressed=true] :is(b,svg){color:var(--tx-blue)}
+.txStats,.txExamples{padding:23px clamp(16px,1.9vw,32px) 20px;scroll-margin-top:16px}
+.txStats{border-right:1px solid var(--tx-line)}
+.txTitle h2,.txExTitle h2{gap:13px;margin:3px 0 0;font-size:clamp(19px,1.55vw,25px);letter-spacing:-.02em}
+.txTitle h2 span{font-size:14px;letter-spacing:0;color:var(--tx-blue);font-weight:610}
+.txTitle p{font-size:13px;margin-top:2px;color:var(--tx-muted)}
+.txScale{justify-content:space-between;font-size:12px;color:var(--tx-muted);margin:17px 0 8px;gap:5px}
+.txScale>div{border-radius:7px;background:#f1f4f8;padding:3px}
+.txBase{border-radius:5px;font-size:12px;height:23px;padding:0 10px}
+.txBars{margin-inline:-11px}
+.txBar{display:grid;grid-template-columns:minmax(0,1fr) auto 52px;align-items:center;gap:6px 10px;border-radius:8px;border:1px solid transparent;padding:8px 10px 9px;width:100%;font-size:14px;font-weight:520;line-height:1.45}
+.txBar strong{font-size:15px;text-align:right}
+.txBar small{font-size:11.5px;color:#718399;font-weight:430}
+.txBar em{font-size:13px;text-align:right;font-style:normal;color:#5d708b;font-weight:480}
+.txTrack{grid-column:1/-1;height:5px;background:#eef2f7;border-radius:4px;overflow:hidden}
+.txTrack i{display:block;background:#87a8d8;height:100%;border-radius:inherit;min-width:2px}
+.txBar[aria-pressed=true]{border:1px solid #bfd4f4;background:#eff5ff;color:#174fa9;font-weight:650}
+.txBar[aria-pressed=true] em{color:#174fa9;font-weight:610}
+.txBar[aria-pressed=true] .txTrack{background:#dce7f7}
+.txBar[aria-pressed=true] .txTrack i{background:#235fc5}
+.txNotes{margin-top:12px;padding-top:14px;border-top:1px solid var(--tx-line);font-size:12px;line-height:1.75;color:var(--tx-muted)}
+.txChoices{margin-top:12px}
+.txChoices .txPill{font-size:12px;padding:4px 9px;min-height:28px}
+.txList{margin-top:15px}
+.txEntry{border-bottom:1px solid #e5e9f0}
+.txEntry.selected{border-radius:11px;background:#f7faff;border:1px solid #d7e3f6;overflow:hidden;margin-block:6px}
+.txEntry:has(+.selected){border-bottom-color:transparent}
+.txItem{justify-content:flex-start;gap:9px;width:100%;padding:12px 13px}
+.txItem b{font-size:15px;flex-shrink:0;max-width:50%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.txNum,.txTarget{color:var(--tx-muted);font-size:12.5px}
+.txNum{font-size:11.5px;color:#8092aa;letter-spacing:.06em}
+.txTarget{margin-left:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.txItem small,.txStory small{border-radius:5px;font-size:11px;font-weight:630;color:#855417;background:#fbefd8;padding:2px 6px;flex-shrink:0}
+.txItem svg{color:#7891ad}
+.selected .txItem{color:#204f96;padding-bottom:7px}
+.txEntryBody{padding:0 15px 10px;overflow-wrap:anywhere}
+.txEntryBody h3{font-size:16px;letter-spacing:-.01em;font-weight:640;line-height:1.55}
+.txEntryBody p,.txStory p,.txFeature p{font-size:14px;line-height:1.75;margin-top:8px;color:#384d67}
+.txEntryBody .txTake{color:#476181}
+.txEntryBody details{margin:10px 0 3px;font-size:13px}
+.txEntryBody details summary,.txFeature summary{color:#285399;font-weight:540}
+.txEntryBody details p{font-size:13px}
+.txPath{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;color:white;text-align:center;margin:11px 0 9px;background:linear-gradient(112deg,#152e50,#1d4274);border-radius:8px;padding:12px 5px}
+.txPath section{display:grid;gap:2px}
+.txPath b{font:590 clamp(18px,1.55vw,24px)/1.28 -apple-system,BlinkMacSystemFont,Arial,"PingFang SC",sans-serif;letter-spacing:-.02em}
+.txPath span{font-size:12px;color:#d3e5fc}
+.txPath i{font-size:17px;font-style:normal;color:#90b4e3}
+.txLife{font-size:12.5px;color:#795624;display:flex;align-items:center;gap:7px;margin-top:6px}
+.txLife:before{content:"";width:6px;height:6px;border-radius:50%;background:#ca8c35}
+.txOp{gap:8px clamp(11px,1.3vw,22px);flex-wrap:wrap;margin:12px 0 4px}
+.txStart{background:#2058bc;color:#fff;border-radius:7px;font-size:13px;padding:7px 11px;font-weight:570;gap:5px}
+.txStart:hover{background:#174484}
+.txOp .queueBtn{margin-left:auto;height:31px;font-size:12px;padding:3px 6px;color:#4a6383;background:transparent;white-space:nowrap}
+.txOp .queueBtn.picked{color:#1858aa}
+.txCompare{width:100%;border-top:1px solid #dee7f3;margin-top:8px;padding:10px 0 1px;font-size:12.5px;justify-content:flex-start}
+.txPager{margin-top:16px;justify-content:space-between;font-size:13px;color:var(--tx-muted)}
+.txEmpty{grid-column:1/-1;display:grid;place-content:center;justify-items:center;gap:20px;color:var(--tx-muted)}
+.txIntro{color:var(--tx-ink);font-weight:600;margin:24px 0 14px}
+.txIntro span{font-weight:400;color:var(--tx-muted)}
+.txWall{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.txStory{padding:23px;display:flex;flex-direction:column;gap:10px}
+.txStory h2{font-size:18px}
+.txStory p{flex:auto;margin-top:0}
+.txStory footer{justify-content:space-between;padding-top:16px;margin-top:8px;border-top:1px solid var(--tx-line)}
+.txFeature{padding:26px 30px;margin-bottom:22px}
+.txFeature small,.txEyebrow{color:#235db8;font-size:13px}
+.txHeroHead,.txFeature.compact{justify-content:space-between;gap:30px}
+.txHeroHead h2,.txFeature.compact h2{margin-top:6px;font-size:22px}
+.txFeature .btn{flex-shrink:0}
+.txBlocks{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:22px 0 17px}
+.txBlocks>div,.txGraph{background:#f5f8fd;border-radius:13px;padding:20px 23px}
+.txSplit,.txMoney{display:flex;border-radius:9px;overflow:hidden;margin:17px 0}
+.txSplit span,.txMoney span{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:78px;line-height:1.35;color:white;background:#1f4b85}
+.txSplit span:first-child{width:60%}
+.txSplit span+span{width:40%;background:#bcdeee;color:#0f3852}
+.txSplit b{font-size:23px;letter-spacing:-.02em}
+.txLane{display:flex;gap:12px;align-items:center;justify-content:space-between;font-size:15px;margin:17px 0;min-height:78px}
+.txLane>b{min-width:18%;text-align:center}
+.txLane>div{flex:auto;display:grid;text-align:center;color:#215cab;font-size:14px;font-weight:610;gap:8px}
+.txLane small{font-size:13px;color:#465c77;font-weight:440}
+.txLane i{height:1.5px;position:relative;background:#3768ae}
+.txLane i:after{position:absolute;right:-2px;top:-4.5px;content:"";border-left:8px solid #3768ae;border-block:5px solid transparent}
+.txComment{display:flex;gap:13px;color:#2c4460;margin-bottom:18px;line-height:1.8}
+.txComment b{white-space:nowrap;color:#2059b1}
+.txFeature details{border-top:1px solid var(--tx-line);padding:12px 0}
+.txLinks,.txGraph footer{display:flex;flex-wrap:wrap;gap:7px 15px;margin-top:11px;font-size:13px}
+.txDates{max-width:770px;margin:12px 0 6px}
+.txDates>div{display:grid;grid-template-columns:85px auto;align-items:baseline;padding:11px 0;border-bottom:1px solid #dde4ee}
+.txDates b{color:#2455a1}
+.txHint,.txFeature p.txHint{font-size:13px;color:#4b617e;line-height:1.75;margin-top:13px}
+.txDuo{border-collapse:collapse;width:100%;min-width:0;margin:16px 0;font-size:14px;white-space:normal}
+.txDuo tr>*{padding:13px 8px;border-bottom:1px solid #dae4f1;text-align:left;line-height:1.6;font-size:inherit;white-space:normal}
+.txDuo tr>:first-child{width:24%;color:var(--tx-muted)}
+.txDuo th{color:#235292;background:#e5effb}
+.txDuo tr>:nth-child(2){color:#1c4d98;width:38%}
+.txLesson{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.99fr);gap:5%;align-items:center;max-width:1312px;width:90%;margin:0 auto;padding:38px 0}
+.txTalkCopy h1{margin:12px 0 22px;letter-spacing:-.025em;font-size:clamp(31px,3vw,48px);line-height:1.34}
+.txTalkCopy>p{font-size:clamp(17px,1.36vw,21px);line-height:1.93;color:#324760}
+.txTalkCopy section{border-left:3px solid #3871c6;padding:0 0 0 18px;margin:28px 0 0}
+.txTalkCopy section b{color:#2055a4;font-size:15px}
+.txTalkCopy section p,.txRule{font-size:16px;margin-top:5px;color:#405875;line-height:1.8}
+.txGraph{padding:clamp(22px,2.5vw,39px);font-size:16px;background:#f1f6fd;border:1px solid #dce8f6;min-width:0}
+.txGraph .txLane{font-size:18px}
+.txGraph .txLane>div{font-size:17px}
+.txGraph h3{font-size:17px;color:#314d70;line-height:1.7}
+.txGraph .txSplit,.txMoney{margin:26px 0}
+.txGraph footer{border-top:1px solid #d3e1f1;padding-top:16px;margin-top:22px}
+.txMoney span{font-size:16px;height:56px}
+.txMoney span:nth-child(2){background:#3365ab}
+.txMoney span:nth-child(n+3){background:#cce0f7;color:#164270;border-left:2px solid white}
+.txTriplet{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:19px}
+.txTriplet span{color:#4b607a;font-size:13px;text-align:center}
+.txTriplet b{display:block;color:#1d3e69;font-size:23px}
+.txQuote{margin:24px 0;font-size:clamp(21px,2.1vw,34px);line-height:1.55;color:#1e4f91;font-weight:650}
+@media(min-width:1000px) and (max-width:1160px){
+ .txStats,.txExamples{padding-inline:16px}.txOp{gap:10px}.txOp .queueBtn{margin-left:0}.txDim{font-size:13px;gap:6px}.txPath span{font-size:11px}.txItem{gap:6px}
+}
+@media(max-width:999px){
+ #txPanel{grid-template-columns:185px minmax(0,1fr)}
+ .txStats{border-right:0}.txExamples{grid-column:1/-1;border-top:1px solid var(--tx-line)}.txRail{padding-inline:10px}
+ .txTop{gap:10px;flex-wrap:wrap}.txTop p{gap:6px}.txTop p span,.txTop p i:last-of-type{display:none}.txMode{padding:0 12px}.txToolbar{gap:16px}
+ .txWall{grid-template-columns:repeat(2,minmax(0,1fr))}.txLesson{gap:26px;grid-template-columns:minmax(0,1fr);max-width:720px}.txBlocks{grid-template-columns:1fr}.txFeature{padding:22px}
+}
+@media(max-width:720px){
+ body:has(.txDiscover) .wrap{width:92%}
+ .txTop{margin-bottom:12px;gap:13px}.txTop h1{font-size:23px}.txTop p{font-size:12px}
+ .txModes{order:3;width:100%}.txMode{flex:auto;font-size:13px;padding:0 5px}
+ .txToolbar{padding:11px 13px;gap:10px;flex-wrap:wrap}.txQuery{width:100%}.txPill,.txInfo{font-size:12px}.txPill{padding:4px 8px}
+ #txPanel{display:block;min-height:0}.txRail{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:0;border-bottom:1px solid var(--tx-line);padding:8px;gap:4px}
+ .txRail header{grid-column:1/-1;padding:3px 5px 2px;font-size:11px;justify-content:flex-start;gap:8px}
+ .txDim{font-size:12px;padding:0 5px;gap:1px;height:34px;background:#fff;border-radius:5px}
+ .txDim svg{display:none}.txDim b{font-size:11px}.txDim span{overflow:hidden;text-overflow:ellipsis}
+ .txStats,.txExamples{padding:15px 16px;scroll-margin-top:42px}.txNotes{padding-top:10px;margin-top:8px}.txBar{padding-block:7px;gap:5px 7px;font-size:13px}
+ .txItem{padding-inline:11px;gap:7px}.txEntryBody{padding-inline:11px}.txEntryBody h3{font-size:15px}.txOp{gap:9px 12px}.txOp .queueBtn{margin-left:0}.txPath span{font-size:10.5px}.txPath b{font-size:17px}.txLife{font-size:11.5px}.txPath i{font-size:12px}
+ .txEmpty{padding:30px 20px}.txWall{grid-template-columns:1fr}.txStory,.txFeature,.txGraph,.txBlocks>div{padding:16px}.txHeroHead,.txFeature.compact{align-items:flex-start;flex-direction:column;gap:13px}.txHeroHead h2,.txFeature.compact h2{font-size:19px}
+ .txDuo,.txGraph .txDuo{font-size:12.5px}.txDuo tr>*{padding:10px 5px}.txGraph .txLane,.txGraph .txLane>div{font-size:14px}.txLane{gap:6px}.txDates>div{grid-template-columns:65px auto;font-size:14px}
+ .txLesson{padding:22px 0;gap:17px}.txTalkCopy h1{font-size:27px;margin:7px 0 15px}.txTalkCopy>p{font-size:16px;line-height:1.77}.txTalkCopy section{margin-top:20px;padding-left:12px}.txTalkCopy section p,.txRule{font-size:14px}.txMoney span{font-size:13px}.txTriplet b{font-size:20px}
+}
+@media(max-width:390px){.txRail{grid-template-columns:1fr 1fr}.txTop h1{font-size:20px}.txTop p{gap:4px}.txChoices{gap:4px}.txChoices .txPill{padding:3px 5px}.txPath span{font-size:10px}}
+</style>
 </head>
 <body>
 <header id="mast"></header>
@@ -1652,7 +1832,7 @@ const blankFilters=()=>({q:'',tag:'',structure:'',state:'',star:false});
 let f=blankFilters(), mode='discover', view='grid', selected=0, section='00', compareK='all', pair=[0,0], query={q:'',firm:'',cat:'',letter:''}, statusFilter='', trackFirm='', temp=null, timer, moreQuestions=false;
 const allCases=()=>db.cases, record=i=>db.cases[Number(i)], current=()=>record(selected);
 const prop=c=>mem[c.name]||{};
-const rawDate=()=>db.date?'底表截至 '+db.date:'各批次日期不同或未注明';
+let releaseDate='';const rawDate=()=>releaseDate?'数据发布 '+releaseDate:'数据日期未注明';
 const compared=()=>uniq(pair.map(record));
 function notice(msg,err=false){
  const node=$('#toast');node.innerHTML=icon(err?'CircleAlert':'CircleCheck',18)+esc(msg);node.className='on'+(err?' warn':'');
@@ -1672,7 +1852,7 @@ function paint(reset=true){
  }
  shell();
  $('#main').innerHTML=`<div class="wrap">${({discover:discoverPage,annual:annualPage,home:homePage,compare:comparePage,detail:detailPage,inquiry:inquiryPage,track:trackPage})[mode]()}</div>`;
- if(atAtlas())atlasPanels();
+ if(atAtlas())txRender();
  if(reset)window.scrollTo(0,0);
 }
 const titleBlock=(title,subtitle,right='')=>`<div class="pageHead"><div><h1>${title}</h1>${subtitle?`<div class="caption">${subtitle}</div>`:''}</div><div class="actions">${right}</div></div>`;
@@ -1814,6 +1994,7 @@ function detailPage(){
  const c=current();
  return `<div class="crumb">${btn('back',icon('ArrowLeft',15)+(modeOptions.find(x=>x[0]===prevScreen?.mode)?.[2]||'案例总览'),'textbtn')}${icon('ChevronRight',14)}${caseSelect('current',c.id)}</div>`+
  titleBlock(c.annual?'<span class="annualCaseTitle">'+esc(c.name)+'</span>':pretty(c.name),`${badge(c.b[1])}<span>${esc(c.b[2])}</span><i></i><span>交易对价 ${esc(c.annual?annualMoney(c.annual):num(c.b[8],6)+(Number.isFinite(c.b[8])?' 万元':''))}</span><i></i><span>${holdingTitle(c)} ${esc(pct(c.b[9]))}</span>`,talkButtons(c,section==='00'?null:section)+starBtn(c)+notesBtn(c)+exportBtn('export','导出本案'))+
+ (section==='00'?featureDetail(c):'')+
  `<div class="layout">${sectionTabs(section)}<div class="stack ${caseTone(c)}">${section==='00'?overview(c):details(c,section)}</div></div>`;
 }
 let rate=90;
@@ -2036,7 +2217,7 @@ function openDeck(entries,index,full,recap=false){
  lecture={pages,index,full,origin};
  sellFraction=1;completion=90;mode='lesson';paint();
 }
-function learn(c,j=0){
+function learn(c,j=0){ if(curatedMap?.has(c)&&!j)return studyDeck(c);
  const pages=basePoints(c).map(d=>({c,d}));openDeck(pages,j,false);
 }
 function startAtTopic(c,k){
@@ -2070,11 +2251,12 @@ function headlineFor(d){
  return d.heading;
 }
 function slideBody(c,d){
+ if(d.study)return studySlide(c,d);
  const curated=d.fig!=='generic',others=alternatives(c,d),other=others[0];
  const q=curated?qfor(d.k):null;
  const baseline=(q?.simple||caseBaseline(c,d.k));
  const menu=`<div class="stageLead"><div class="firmTab">${artwork(c)}<b>${pretty(c.name)}</b></div>${other?btn('counterpart',icon('ArrowLeftRight',15)+(others.length>1?(d.point?'同一创新点 · ':'同主题案例 · ')+others.length:'切换到'+esc(short(other))),'switchCase'):''}</div>`;
- const text=`<div class="talkCopy"><div class="kicker">${icon(q?.icon||topics[d.k][1],17)}${esc(d.point?dimensionTitle(d.k):q?.name||topics[d.k][0])}<i></i>${esc(curated?d.tag:d.point?(d.shared?'共用条款说明':d.k==='02'?'观察事项':'二级创新点'):'底表摘要')}</div>
+ const text=`<div class="talkCopy"><div class="kicker">${icon(q?.icon||topics[d.k][1],17)}${esc(d.point?dimensionTitle(d.k):q?.name||topics[d.k][0])}<i></i>${esc(curated?d.tag:d.point?(d.shared?'共用条款说明':d.k==='02'?'观察事项':'三级做法'):'底表摘要')}</div>
  <h1 id="lessonHeading" tabindex="-1">${headText(d)}</h1>
  <p class="answerLead">${esc(d.change)}</p></div>`;
  const notes=curated?`<section class="why"><div><b>常规做法</b><p>${esc(baseline)}</p></div><div><b>交易价值</b><p>${esc(d.win)}</p></div>
@@ -2122,6 +2304,8 @@ function closeLecture(){
  (trigger||$('#main')).focus({preventScroll:true});
 }
 function showEvidence(c,d,inBrowse=false){
+ if(d.fromTax)return txProof();
+ if(d.study){const {o,i,links}=d.study;return show('条款依据','<section class="proof"><b>'+esc(c.name)+'</b><p>'+esc(d.change)+'</p><div class="txLinks">'+(o===rqBrief?keyLinks(links):src({v:'公告原文',url:o.source}))+'</div></section>',btn('close','返回','btn primary'))}
  const refs=d.refs.map(([k,j])=>{
   const r=c.rows[k][j],head=fields[k];if(!r)return '';
   return `<section class="proof"><div class="line"><b>${esc(topics[k][0])} · ${esc(evidenceLabel(c,k,r))}</b>${src(r.at(-1))}</div>${head.slice(2,-1).map((h,i)=>r[i+2]!==''?`<p><small>${esc(h)}</small>${esc(displayVal(r[i+2],h))}</p>`:'').join('')}</section>`;
@@ -2344,16 +2528,8 @@ function deskResults(){
  return info+(list?`<div class="compactList">${slice.map(compactEntry).join('')}</div>`:`<div class="libraryGrid">${slice.map(c=>caseCover(c,c.id)).join('')}</div>`)+compare+bar;
 }
 function shelfTitle(){return icon('ListChecks',18)+'讲解清单<span class="qNum">'+shelf.length+'</span>'}
-function discoverPage(){
- newIndex();
- return '<section class="discovery">'+atlasHeader()+(lens==='dimensions'?atlasPage():deskToolbar()+'<div id="deskResults">'+deskResults()+'</div>')+'</section>';
-}
-function touchShelf(){
- keepShelf();
- if(mode==='discover'){
-  if(atAtlas()){const node=$('.pointStack');pointScroll=node?.scrollTop||0;atlasPanels()}else $('#deskResults').innerHTML=deskResults();$('[data-act="openShelf"]').innerHTML=shelfTitle();
- }
-}
+function discoverPage(){ newIndex();return '<section class="discovery txDiscover">'+txHead()+(lens==='dimensions'?txPage():lens==='selection'?txGallery():deskToolbar()+'<div id="deskResults">'+deskResults()+'</div>')+'</section>'; }
+function touchShelf(){keepShelf();if(mode==='discover'){if(atAtlas())txRender();else if(lens==='cases')$('#deskResults').innerHTML=deskResults();$('[data-act="openShelf"]').innerHTML=shelfTitle()}}
 function plannedCases(){return shelf.length?shelf.map(k=>deskMap.get(k)).filter(Boolean):deskPage.filter(c=>entriesFor(c).length)}
 function plannedPages(cs,k,order){
  const entries=cs.flatMap(c=>forTopic(c,k).map(d=>({c,d})));
@@ -2364,13 +2540,13 @@ function supportsRecap(entries){
  const cs=uniq(entries.map(x=>x.c));return cs.length===2&&cs.every(slideByName)&&entries.length===6&&entries.every(x=>x.d.fig!=='generic'&&!x.d.point);
 }
 function shelfPanel(initial=false){
- if(initial){deckChoice=atAtlas()&&visiblePoint?'pt_'+visiblePoint.id:atAtlas()?'':desk.theme;deckOrder='topic'}
+ if(initial){deckChoice=atAtlas()?(activeMap?.k||''):lens==='selection'?'':desk.theme;deckOrder='topic'}
  const cs=plannedCases();
  if(!cs.length){
   show('讲解清单','<p>当前没有可讲解的案例。在首页把其他案例加入清单后再试。</p>',btn('close','返回案例库','btn primary'));return;
  }
  const available=themeOrder.filter(k=>cs.some(c=>entriesFor(c).some(d=>d.k===k)));
- const focus=atAtlas()&&visiblePoint&&cs.some(c=>visiblePoint.matches.get(c)?.d)?visiblePoint:null;
+ const focus=null;
  if(deckChoice!=='points'&&deckChoice!=='all'&&!(focus&&deckChoice==='pt_'+focus.id)&&!available.includes(deckChoice))deckChoice='';
  if(deckChoice==='points'&&!cs.some(c=>allDetailsFor(c).length))deckChoice='';
  const pages=plannedPages(cs,deckChoice,deckOrder);
@@ -2442,7 +2618,7 @@ let matrixKey='',matrixStart=0;
 function matrixDialog(k='',start=0){
  const cs=plannedCases();
  const available=themeOrder.filter(key=>cs.some(c=>entriesFor(c).some(d=>d.k===key)));
- const focus=atAtlas()&&visiblePoint&&cs.some(c=>visiblePoint.matches.get(c)?.d)?visiblePoint:null;
+ const focus=null;
  if(focus)available.unshift('pt_'+focus.id);
  matrixKey=available.includes(k)?k:available[0];matrixStart=start;
  const count=cs.filter(c=>forTopic(c,matrixKey).length).length;
@@ -2779,24 +2955,7 @@ function indexPoints(){
  }
  for(const dim of byDim.values())dim.points.sort((a,b)=>b.samples.length-a.samples.length);
 }
-function atlasRows(){
- indexPoints();
- const words=clean(atlas.q).toLowerCase().split(/\s+/).filter(Boolean);
- const dims=Array.from(byDim.values()).map(dim=>!words.length?dim:{k:dim.k,points:dim.points.map(g=>{
-  const samples=g.samples.filter(x=>words.every(w=>x.hay.includes(w)));
-  const tag=lower(g.tag);
-  const score=words.reduce((value,w)=>value+(tag===w?20:tag.includes(w)?8:lower(dimensionTitle(g.k)).includes(w)?4:0),0);
-  return {...g,samples,score};
- }).filter(g=>g.samples.length).sort((a,b)=>b.score-a.score)});
- let match=dims.find(x=>x.k===atlas.k);
- if(words.length&&!atlas.lockQuery){
-  const top=Math.max(...dims.map(d=>d.points[0]?.score||0));
-  if(top>(match?.points[0]?.score||0))match=dims.find(d=>d.points[0]?.score===top);
- }
- visibleDimension=match&&(match.points.length||atlas.userPick&&!words.length)?match:dims.find(d=>d.points.length)||match||dims[0];
- visiblePoint=(!words.length||atlas.lockQuery?visibleDimension.points.find(g=>g.tag===atlas.tag):null)||visibleDimension.points[0]||null;
- return dims;
-}
+
 function namedPoint(k,tag){indexPoints();return byDim.get(k)?.byTag.get(tag)}
 const pointEntries=g=>(g?.samples||[]).filter(x=>x.d).map(({c,d})=>({c,d}));
 function showPointLecture(list,caseId){
@@ -2810,86 +2969,20 @@ function launchNamedPoint(c,k,tag){
  if(!sample?.d)return goDetail(c.id,k);
  showPointLecture(pointEntries(group),c.id);
 }
-function atlasHeader(){
- indexPoints();
- const count=pointIds.filter(g=>!isObserver(g.k)).length;
- const isDim=lens==='dimensions';
- const control=btn('openShelf',shelfTitle(),'btn primary');
- return publicSummary()+'<div class="atlasTop"><div class="titleCount"><h1>交易创新点</h1><span>'+(isDim?(dimensionOrder.length-1)+' 个维度<i></i>'+count+' 个创新点':db.cases.length+' 笔交易')+'</span></div>'+
- '<div class="atlasToggle" role="group" aria-label="浏览方式">'+[['dimensions','Layers','按维度'],['cases','BriefcaseBusiness','按案例']].map(([key,sym,name])=>btn('lens:'+key,icon(sym,16)+name,'lensBtn','aria-pressed="'+(lens===key)+'"')).join('')+'</div><div class="actions">'+control+'</div></div>';
-}
-function atlasPage(){
- return '<div class="atlasGrid"><div class="atlasTree"><div class="atlasSearch">'+search('atlasQuery','搜索维度、创新点或公司',atlas.q)+'</div><div id="atlasMenu"></div></div><div id="pointPane"></div></div>';
-}
-function atlasPanels(){
- const dims=atlasRows(),dim=visibleDimension,g=visiblePoint;
- const row=d=>btn('chooseDim:'+d.k,icon(topics[d.k][1],18)+'<span>'+dimensionTitle(d.k)+'</span><small>'+d.points.length+'</small>','levelOne','aria-pressed="'+(dim.k===d.k)+'" aria-label="'+dimensionTitle(d.k)+'，'+d.points.length+(isObserver(d.k)?' 项观察':' 个创新点')+'"');
- const holder=$('#atlasMenu');
- const noHits=!!atlas.q&&!dims.some(d=>d.points.length);
- const choice=dim.points.map(p=>btn('choosePoint:'+p.id,'<span><b>'+esc(p.tag)+'</b><small>'+p.samples.length+' 笔案例</small></span>'+icon('ChevronRight',16),'levelTwo','aria-pressed="'+(p===g)+'"')).join('');
- holder.innerHTML='<section class="dimPane"><h2>一级维度</h2><div class="dimStack">'+dims.filter(d=>!isObserver(d.k)).map(row).join('')+'</div><div class="observ">'+row(dims.at(-1))+'</div></section>'+
-  '<section class="pointList"><h2>'+(isObserver(dim.k)?'观察事项':'二级创新点')+'</h2><div class="pointStack'+(dim.points.length>=6?' dense':'')+'">'+(choice||'<p class="atlasNone">暂无匹配条目</p>')+'</div></section>';
- const box=$('.pointStack');
- box.scrollTop=pointScroll;const active=box.querySelector('[aria-pressed="true"]');
- if(active){const a=active.getBoundingClientRect(),p=box.getBoundingClientRect();if(a.bottom>p.bottom+1||a.top<p.top-1)box.scrollTop+=a.top-p.top-6}
- const panel=$('#pointPane');
- if(!g){deskPage=[];panel.innerHTML=noHits?empty('没有匹配的创新点','试试其他关键词，或查看全部维度。',btn('clearAtlas','清除搜索')):empty('暂未收录'+dimensionTitle(dim.k)+'条目','可选择其他维度，或前往案例总览。',btn('nav:home','案例总览','btn primary'));return}
- panel.innerHTML=pointPane(dim,g);
-}
-function pointPane(dim,g){
- const k=g.k,obs=isObserver(k),rows=g.samples,available=pointEntries(g);
- const {slice,bar}=paginateRows('pointexamples',rows,6,[k,g.tag,atlas.q]);
- deskPage=slice.map(x=>x.c).filter(c=>g.matches.get(c)?.d);
- const start=available.length?btn('presentPoint',icon('Play',14)+(available.length>1?'对照讲解':'讲解本项'),'pointStart'):'';
- const context=obs?'监管观察':dimensionTitle(k);
- const caption=obs?'问询记录':'常规做法';
- const baseline=obs?'仅记录公开问询情况，未计入交易创新点。':rows.some(x=>x.c.annual)?'':db.norms[k];
- const intro=g.intro;
- return '<div class="pointHeader"><div class="pointOver">'+icon(topics[k][1],17)+context+'<i></i>'+rows.length+' 笔案例</div><div class="pointTitle"><h2 tabindex="-1" id="activeTag">'+esc(g.tag)+'</h2>'+start+'</div>'+
-  (baseline?'<div class="basis"><b>'+caption+'</b><p>'+esc(baseline)+'</p></div>':'')+
-  (intro?'<div class="basis changed"><b>创新之处</b><p>'+esc(intro)+'</p></div>':'')+
-  '</div><div class="pointCases">'+slice.map(x=>sampleCard(g,x)).join('')+'</div>'+bar+
-  '<div class="pointEnd">'+''+
-  (dim.points.length>1&&dim.points.some(p=>pointEntries(p).length)?btn('presentDim',(atlas.q?'讲解本维度匹配项':obs?'讲解全部观察':'讲解整个维度')+icon('ArrowRight',15),'textbtn'):'')+'</div>';
-}
-function sampleCard(g,x){
- const {c,d,fact,why,joint}=x;
- const caseLink='open:'+c.id+':'+(c.annual?'00':g.k);
- const title=btn(caseLink,pretty(c.name)+icon('ArrowUpRight',15),'sampleTitle','aria-label="'+esc(c.name)+' · '+dimensionTitle(g.k)+'明细"');
- const start=d&&g.samples.length>1?btn('presentPoint:'+c.id,icon('CirclePlay',16)+'讲这一案','samplePlay'):'';
- const proof=d?btn('provePoint:'+c.id,icon('FileText',15)+'条款依据','sampleEvidence'):btn(caseLink,'查阅明细','sampleEvidence');
- return '<article class="sampleCard '+caseTone(c)+(artIndex(c)<0?' simpleSample':'')+'">'+artwork(c)+'<div class="sampleInner">'+title+
-  '<p>'+(c.extras?.[g.k]?.includes(g.tag)?'<small>平台补充</small>':c.annual?'<small>创新安排</small>':joint?'<small>共用说明</small>':!g.intro&&!isObserver(g.k)&&fact?'<small>本案做法</small>':'')+esc(fact||'本项仅有标签，待补充条款说明。')+'</p>'+
-  (why&&g.samples.length===1?'<p class="takeaway"><b>'+(c.annual?'交易亮点':'讲解重点')+'</b>'+esc(why)+'</p>':'')+
-  '</div><div class="sampleFoot">'+start+proof+(d?queueBtn(c):'')+'</div></article>';
-}
-function updateAtlas(op,a){
- const el=$('.pointStack');if(el)pointScroll=el.scrollTop;
- atlas.lockQuery=true;
- if(op==='choosePoint'){const g=pointIds[Number(a)];if(!g)return;atlas.k=g.k;atlas.tag=g.tag}
- if(op==='chooseDim'){atlas.k=a;atlas.userPick=true;atlas.tag='';pointScroll=0;
-  if(atlas.q&&!atlasRows().find(d=>d.k===a)?.points.length){atlas.q='';$('[data-input="atlasQuery"]').value=''}}
- if(op==='clearAtlas'){atlas.q='';$('[data-input="atlasQuery"]').value='';pointScroll=0}
- atlasPanels();
- if(op==='choosePoint'&&window.innerWidth<920)$('#activeTag')?.scrollIntoView({block:'start'});
- else if(op==='chooseDim'&&window.innerWidth<650)$('.pointList')?.scrollIntoView({block:'start'});
- else if(op==='chooseDim'||op==='choosePoint')$('[data-act="'+op+':'+a+'"]')?.focus({preventScroll:true});
-}
+
 function atlasAction(op,a,b){
  switch(op){
   case 'allCasePoints':{const c=record(a),details=allDetailsFor(c);showPointLecture((details.length?details:entriesFor(c)).map(d=>({c,d})));break}
   case 'lens':lens=a;paint(false);break;
-  case 'clearAtlas':case 'chooseDim':case 'choosePoint':updateAtlas(op,a);break;
-  case 'presentPoint':showPointLecture(pointEntries(visiblePoint),a);break;
-  case 'presentDim':showPointLecture(visibleDimension.points.flatMap(pointEntries));break;
-  case 'linkPoint':{
+  
+case 'linkPoint':{
    const g=pointIds[Number(a)];if(!g)break;
    if(b!==undefined){if(modal.open)modal.close();launchNamedPoint(record(b),g.k,g.tag)}
-   else{atlas={k:g.k,tag:g.tag,q:''};lens='dimensions';mode='discover';pointScroll=0;paint()}
+   else if(g.samples.some(x=>x.d)){showPointLecture(g.samples.filter(x=>x.d).map(x=>({c:x.c,d:x.d})))}else if(g.samples.length){goDetail(g.samples[0].c.id)}
    break;
   }
-  case 'provePoint':{const c=record(a),s=visiblePoint?.matches.get(c);if(s?.d)showEvidence(c,s.d,true);break}
-  case 'addExample':break;
+  
+case 'addExample':break;
   default:return false;
  }
  return true;
@@ -2900,7 +2993,7 @@ function allDetailsFor(c,k=''){
 }
 function pointCountLabel(c){
  const count=dimensionOrder.filter(k=>!isObserver(k)).reduce((n,k)=>n+(c.terms[k]?.tags.length||0),0);
- return count?'查看本案 '+count+' 个创新点':'查看各维度摘要';
+ return count?'查看本案 '+count+' 项做法':'查看各维度摘要';
 }
 function caseOutline(c){
  indexPoints();
@@ -2922,7 +3015,7 @@ function lookupIndex(){
  if(quickSignature===db)return quickIndex;
  quickSignature=db;
  indexPoints();
- const groups=pointIds.map(g=>({action:'linkPoint:'+g.id,kind:isObserver(g.k)?'观察':'创新点',icon:topics[g.k][1],label:g.tag,sub:dimensionTitle(g.k)+' · '+g.samples.length+' 笔案例',content:g.samples.map(x=>x.c.name).join(' ')}));
+ const groups=pointIds.map(g=>({action:'linkPoint:'+g.id,kind:isObserver(g.k)?'观察':'三级做法',icon:topics[g.k][1],label:g.tag,sub:dimensionTitle(g.k)+' · '+g.samples.length+' 笔案例',content:g.samples.map(x=>x.c.name).join(' ')}));
  const slides=[],index=[],refs=[];
  for(const c of db.cases){
   const name=c.name;
@@ -2937,7 +3030,7 @@ function lookupIndex(){
    refs.push({action:'open:'+c.id+':'+k,kind:summary?'年度摘要':'底表',icon:'FileText',label:topics[k][0],sub:name+' · '+(summary?txt(c.annual[6]):c.rows[k].length+' 条明细'),content:c.content[k]});
   });
  }
- quickIndex=[...groups,...slides,...index,...refs];return quickIndex;
+ const macro=makeIndex().flatMap(d=>d.groups.filter(g=>g.ids.size).map(g=>({action:'txGo:'+g.k+':'+g.i,kind:'二级安排',icon:topics[g.k][1],label:g.name,sub:d.name+' · '+g.ids.size+' 笔',content:d.name+' '+g.name})));quickIndex=[...macro,...index,...groups,...slides,...refs];return quickIndex;
 }
 function quickResults(q=''){
  const rows=lookupIndex().filter(t=>!q||hits([t.label,t.sub,t.content].join(' '),q));
@@ -3074,7 +3167,7 @@ function annualAction(op,a){
   case 'annualDecision':annualFilters.decision=['','有创新安排','常规交易'][Number(a)]||'';$('#annualResults').innerHTML=annualResults();break;
   case 'annualTalk':{
    const c=record(a),k=annualKey(c.annual),point=c.terms[k]?.tags[0];
-   if(point)launchNamedPoint(c,k,point);else goDetail(c.id);
+   if(curatedMap?.has(c))studyDeck(c);else if(point)launchNamedPoint(c,k,point);else goDetail(c.id);
    break;
   }
   case 'annualExport':{
@@ -3151,7 +3244,7 @@ async function run(action){
  if(action==='reloadPublic'){location.reload();return}if(disabledOp(action))return;
  if(savingImport||!libraryReady||caseStore.writing)return;
  const [op,a,b]=action.split(':'),c=record(a);
- if(atlasAction(op,a,b)||libraryAction(op,a,b)||lectureAction(op,a,b))return;
+ if(txAction(op,a,b)||atlasAction(op,a,b)||libraryAction(op,a,b)||lectureAction(op,a,b))return;
  switch(op){
   case 'search':openLookup();break;
   case 'hit':modal.close();run(action.slice(4));break;
@@ -3193,7 +3286,8 @@ document.addEventListener('input',e=>{
  const val=e.target.value;
  switch(e.target.dataset.input){
   case 'switchQuery':otherCasesPage();break;
-  case 'atlasQuery':atlas.lockQuery=false;pointScroll=0;atlas.q=val;atlasPanels();break;
+  case 'txQuery':Object.assign(txState,{keyword:val,view:0,page:0,id:-1});txRender();break;
+  
   case 'discoverWord':desk.word=val;$('#deskResults').innerHTML=deskResults();break;
   case 'fast':$('#matches').innerHTML=quickResults(val);$('#matches').scrollTop=0;break;
   case 'sale':case 'finish':demoUpdate(e.target);break;
@@ -3248,10 +3342,10 @@ function dataPanel(){
  indexPoints();
  const rows=annualIndex().main, n=rows.filter(x=>annualInnovates(x.r)).length;
  const date=isPreview?'本地预览':'公开只读';
- const total=pointIds.filter(x=>!isObserver(x.k)).length;
- show('数据说明','<section class="proof"><b>'+date+' · '+esc(rawDate())+'</b><p>共 '+db.cases.length+' 笔交易，按 '+(dimensionOrder.length-1)+' 个一级维度归类，共 '+total+' 个二级创新点。监管观察单独列示。</p>'+
- (rows.length?'<p>年度增补 '+rows.length+' 笔，其中 '+n+' 笔有创新安排，'+(rows.length-n)+' 笔为常规交易。</p>':'')+
- '<p>在「创新讲解」中选择维度和具体做法，点击「讲解本项」。按方向键翻页，按 Esc 退出。点击「条款依据」可查公告。</p><p>创新判断来自案例整理，不代表市场首创认定。样本未与全市场清单对账。讲解清单仅存于当前浏览器。</p><p>本次数据生成于 '+esc(publicStamp)+'（北京时间）。</p></section>',btn('close','返回','btn primary'));
+ const total=makeIndex().reduce((n,d)=>n+d.groups.filter(g=>g.ids.size).length,0);
+ show('数据说明','<section class="proof"><b>'+date+' · '+esc(rawDate())+'</b><p>共 '+db.cases.length+' 笔交易，按 '+(dimensionOrder.length-1)+' 个一级维度归类，共 '+total+' 类二级安排。点击各类可查看三级案例做法。</p>'+
+ (rows.length?'<p>年度增补 '+rows.length+' 笔，其中 '+n+' 笔经底表初筛标记为有创新安排，'+(rows.length-n)+' 笔为常规交易。</p>':'')+
+ '<p>在「创新讲解」中选择维度和具体做法，点击「讲解本项」。创新精选 '+curatedMap.size+' 笔，按案例机制、履行条件和可核查性再次筛选。按方向键翻页，按 Esc 退出。点击「条款依据」可查公告。</p><p>创新判断来自案例整理，不代表市场首创认定。样本未与全市场清单对账。讲解清单仅存于当前浏览器。</p><p>本次数据生成于 '+esc(publicStamp)+'（北京时间）。</p></section>',btn('close','返回','btn primary'));
 }
 function publicSummary(){
  return '<div class="publicSummary"><span class="publicMark"><i></i>'+(isPreview?'预览只读':'在线只读')+'</span><b>'+db.cases.length+' 笔交易</b><span>'+esc(rawDate().replace('底表截至','截至'))+'</span></div>';
@@ -3289,17 +3383,446 @@ async function openPublicReader(){
   }
   const data=normalize(payload.wb,'案例数据');
   if(data.cases.length!==payload.count||!Number.isFinite(Date.parse(payload.publishedAt)))throw Error('Count mismatch');
-  publicStamp=new Date(payload.publishedAt).toLocaleString('zh-CN',{timeZone:'Asia/Shanghai',hour12:false});
+  releaseDate=new Date(payload.publishedAt).toLocaleDateString('sv-SE',{timeZone:'Asia/Shanghai'});publicStamp=new Date(payload.publishedAt).toLocaleString('zh-CN',{timeZone:'Asia/Shanghai',hour12:false});
   await allowEditorial(data);
   db=attach(data);pair=[0,db.cases.length>1?1:0];
   onDatabaseChange();indexPoints();
-  mode=pointIds.length?'discover':'home';libraryReady=true;
+  mode='discover';libraryReady=true;
   paint();
+  if(location.search==='?case=M422'||location.search==='?lecture=M422'){
+    const target=db.cases.find(isRq);
+    if(target){goDetail(target.id);if(location.search==='?lecture=M422')studyDeck(target)}
+  }
  }catch(error){
   libraryReady=false;
   box.innerHTML='<section class="publicLoading" role="alert"><h2>案例数据暂时无法打开</h2><p>'+(location.protocol==='file:'?'请使用已发布的网址或本地预览文件。':'请稍后重试。如果问题持续，请联系发布者检查数据文件。')+'</p>'+btn('reloadPublic','重新加载','btn primary')+'</section>';
  }
 }
+// Evidence is read from the transaction record, never from the percentage alone.
+// One hit per mechanism per transaction. Different mechanisms can overlap.
+function powerRecords(c) {
+  const result = new Map();
+  const value = x => String(x?.v ?? x ?? '').trim();
+  const join = xs => [...new Set(xs.map(value).filter(s => s && !/^(?:详见主公告|待核.*|常规交易|未披露|不适用|—)$/.test(s)))].join(' ');
+  const year = (c.annual || []).map(value);
+  const listed = year[4] === '上市公司控制权';
+  const sale = /出售|处置/.test(year[4] || c.b?.[2] || '');
+  const labels = ['标的控股与并表', '上市公司易主', '表决权委托与放弃', '一致行动', '董事席位与派驻', '控制权保留与退出', '标的股东入股上市公司'];
+  function read(body, basis, src) {
+    body = value(body);
+    if (!body || /交易终止|未能完成|控制权变更失败/.test(body)) return;
+    const source = [src, c.source, c.annual?.[16]].map(a => a?.url || (typeof a === 'string' ? a : '')).find(url => /^https?:\/\//i.test(url)) || '';
+    function add(n,detail) {
+      const group = labels[n];
+      if (!result.has(group)) result.set(group,{group,detail,body,source,basis});
+    }
+    const delegated = /表决权委托|受托(?:行使.{0,15})?(?:投票|表决)权|委托.{0,18}(?:投票|表决)权|表决权.{0,9}(?:委托给|来自委托)|委托补充投票权|表决、提名.{0,6}委托/.test(body)
+      && !/不(?:得|再|涉及)|未(?:签|约定|委托)|禁止|限制再/.test(body.match(/.{0,5}(?:再委托|委托.{0,3}表决权|表决权委托)/)?.[0] || '');
+    const waived = (/放弃.{0,20}表决权|表决权.{0,6}(?:放弃|恢复)|恢复表决权/.test(body) || (listed && /弃权/.test(body)))
+      && !/未放弃|不涉及.{0,12}(?:弃权|表决权放弃)|不放弃|不予弃权/.test(body);
+    if (delegated || waived) {
+      add(2, delegated && waived ? '表决权委托与弃权并用'
+        : waived ? /恢复|解除.{0,8}弃权/.test(body) ? '弃权解除与表决权恢复'
+          : /要约/.test(body) ? '要约过渡期弃权' : '股东放弃表决权'
+        : /替代|降低了对委托/.test(body) ? '增持替代部分委托票权'
+        : /提前退出|提前终止/.test(body) ? '约定表决权委托退出条件' : '受托行使表决权');
+    }
+    if (/一致行动|平台行使表决权.{0,12}保持一致/.test(body) && !/不(?:是|构成|存在|属于|涉及)|未(?:签署|构成|形成)|无一致行动/.test(body.match(/.{0,6}一致行动/)?.[0] || '')) {
+      add(3, /解除一致行动/.test(body) ? '解除原有一致行动关系'
+        : /平台行使表决权/.test(body) ? '受让平台内部统一表决'
+        : /继续并表/.test(body) ? '出售部分股权后合并行使表决权'
+        : delegated ? '一致行动人集中委托行权'
+        : /一致行动人还对合伙/.test(body) ? '一致行动人限制合伙份额转让'
+        : /一致行动人留股/.test(body) ? '原股东与一致行动人保留部分股份'
+        : /决策时与/.test(body) ? '两名受让方约定一致行动'
+        : '一致行动人合并计算权益');
+    }
+    if (/提名.{0,15}(董事|席|独董|名)|董事.{0,8}提名|董事.{0,4}(席位|改选|换届|改组)|改组董监事|派驻.{0,8}(财务|核心人员)|委派.{0,10}财务|董事会和法定代表人同步调整|派出.{0,5}董事/.test(body) &&
+        !/未(?:取得|约定|披露).{0,8}(?:董事|派驻)/.test(body)) {
+      add(4, /第二大股东/.test(body) ? '少数股东派出董事参与治理'
+        : /董事会改选后.{0,12}取得控制|改选取得控制|董事会换届及控制权生效|过半席位/.test(body) ? '董事会改选后移交控制权'
+        : /提名过半|多数席位|提名董事占多数/.test(body) ? (sale ? '减持后仍可提名过半董事' : '买方掌握多数董事提名权')
+        : /提名董事担任/.test(body) ? '提名董事长并派驻管理人员'
+        : /派驻|财务负责人|委派|财务及风控/.test(body) ? '董事席位与核心岗位分配'
+        : /章程/.test(body) ? '董事席位与章程配合' : '交割与董事调整衔接');
+    }
+    // Focus on cross-ownership disclosed as such. Share consideration alone
+    // does not say the sellers' shares were registered or how much they held.
+    if (!listed && /(?:卖方|标的股东|交易对方|原股东|创始人|标的实控人).{0,35}(?:受让上市公司|受让.{0,10}老股|入股上市公司|另签.{0,10}股份转让)|原控股股东以转让老股让.{0,12}入股/.test(body) && !/受让上市公司董事/.test(body)) {
+      add(6,'另行受让上市公司老股');
+    } else if (!listed && /(?:卖方|标的股东|交易对方).{0,25}(?:发股后持有上市公司|交易后合计持股|持有上市公司|持有收购方).{0,12}[%％]/.test(body)) {
+      add(6,'以对价股份持有上市公司权益');
+    }
+    if (listed || /上市公司控制权变更/.test(body)) {
+      if (/上市公司控制权变更|控制权移交|成为(?:控股股东|实控人)|实控人.{0,15}变更为|取得控制/.test(body)
+          && !/未发生变更|不会导致|拟变更|未取得控制|实际控制人不变/.test(body)) {
+        add(1,/重整/.test(body) ? '重整投资人取得控制权'
+          : /无偿划转|分别划至/.test(body) ? '国有股份无偿划转'
+          : /司法拍卖|竞得/.test(body) ? /要约/.test(body) ? '要约、竞价与司法拍卖组合' : '司法拍卖取得股份'
+          : /管理层收购/.test(body) ? '管理层受让股份并取得委托票权'
+          : /要约/.test(body) ? '协议受让后再发起要约'
+          : delegated ? '受让股份叠加委托表决权'
+          : waived ? '股份受让与弃权安排衔接'
+          : /平台内部一致行动/.test(body) ? '受让平台内部统一表决'
+          : /一致行动/.test(body) ? '一致行动人共同受让'
+          : /另一方.{0,20}才转移/.test(body) ? '第二笔过户触发控制权移交'
+          : /加上原有持股/.test(body) ? '原股东增持取得控制权' : '股份转让与控制权移交');
+      }
+      return;
+    }
+    if (/不再并表|交割后出表|退出合并范围|转让控制权后|丧失控制权|原控股权益退出|控股转参股|转让.{0,6}控股股权/.test(body)) {
+      add(5, /保留|控股转参股|出售后持股/.test(body) ? '出让控制权并保留少数权益' : '处置标的并退出控制');
+    } else if (/合并(?:报表)?范围(?:保持)?不变|未改变原有合并范围|继续并表|原有控制权不变|保持原有控制权|原有控股资产增持|控股(?:子公司)?(?:增至|转为|少数权益收购)|控股子公司均变为全资|控制权延续/.test(body)) {
+      add(5, sale ? '减持后继续并表' : /增至全资|转为全资|变为全资|到100%|控制100%/.test(body) ? '增持至全资并保留原有控制' : '增持后控制权或并表范围不变');
+    } else if (!sale && !/未纳入合并|未取得控制|尚未取得|未能取得|未取得控股|拟.{0,12}(?:取得控制|取得控股|收购控股|纳入合并)|无法判断|预计纳入|是否取得|尚待确认|未实现控股/.test(body)
+       && /取得.{0,12}控制权|取得控制[。 ·]|控股权|实现控股|落实控股|转为控股|成为控股子公司|成为控股股东|投后控股比例|刚好控股|纳入合并|落实并表|并控股|取得标的控制|合营企业转为全资|落实控制权|跨过控股门槛|转为全资控制|同一控制下企业合并|控制权变更 合并日|股权＋治理|合资平台.{0,90}由.{1,12}控股|股东.{0,6}取得控制|全资纳入/.test(body)) {
+      add(0, /合资平台|联合收购/.test(body) ? '合资平台控股标的'
+        : /表决权委托|章程安排/.test(body) ? '股权、表决权与治理安排配合'
+        : /间接持有/.test(body) ? '通过持股平台间接取得控制权'
+        : /跨过控股门槛/.test(body) ? '增持取得控股后另行增资'
+        : /增资/.test(body) ? '受让老股与增资组合取得控股'
+        : /原部分持股|合营企业转为全资/.test(body) ? '收购余股实现全资控制'
+        : /参股转为控股|增持|原持|再购/.test(body) ? '在原有持股基础上取得控制权'
+        : /多名|集中受让|合计取得|汇总受让|两组|两笔合计/.test(body) ? '汇集多方股权取得控制权'
+        : /董事|股权＋治理/.test(body) ? '股权受让与治理交接'
+        : /同时认购新发/.test(body) ? '受让存量股并认购新股'
+        : /同一控制|合并日/.test(body) ? '确认企业合并与并表时点' : '股权收购与标的控股');
+    }
+  }
+  for (const r of c.rows?.['07'] || []) {
+    const facts = join([r[3],r[4],r[5]]);
+    const title = value(r[2]);
+    const head = /^(?:控制权及合并范围|处置后的控制权与并表)$/.test(title) ? '' : title;
+    read(head && facts ? head + '。' + facts : facts || head, '07 控制权',r[6]);
+  }
+  for (const r of c.rows?.['08'] || []) {
+    if (/控制权变更|控制权移交/.test(value(r[1])) && /完成|已过户|已移交/.test(value(r[4]))) read(join([r[1],r[2],r[5]]),'08 交割实施',r[6]);
+  }
+  if (year.length) read(join([year[8],year[9]]), '15 年度增补',c.annual[16]);
+  for (const r of c.rows?.['11'] || []) read(value(r[3]), '11 人员与整合',r[4]);
+  if (c.terms?.['07']?.desc) read(c.terms['07'].desc,'13 创新标签',c.source);
+  if (c.b?.[10]) read(c.b[10],'01 案例总览',c.source);
+  return [...result.values()];
+}
+// Typed mechanism index, recomputed on every public snapshot.
+// One transaction may provide several pieces of evidence under one mechanism.
+const researchMenu={
+ '03':['交易结构','以什么方式完成交易？',['存量股权收购','股权转让与增资组合','增资入股','发股或可转债收购','要约、竞拍与司法受让','股权或资产出售','资产收购、置换与重组','股权划转与互换']],
+ '04':['估值定价','价格是怎样确定的？',['分组与差异定价','增资与存量股分开定价','按业绩或销量浮动','分红、审计与交割调价','零价、象征价与承债','评估与协议定价','按投资回报定价']],
+ '05':['资金安排','钱怎么筹、怎么付？',['分期与附条件付款','分组或组合支付','共管与担保款留置','债权抵扣与非现金结算','并购融资与担保','付款节点安排']],
+ '06':['对赌与条款','业绩风险如何分担？',['业绩考核与补偿','尾款扣抵与分期兑现','减值与过渡期保护','超额奖励','锁定与处置限制','退出与解约保护']],
+ '07':['控制权','控股、表决与经营权怎么安排？',['标的控股与并表','上市公司易主','表决权委托与放弃','一致行动','董事席位与派驻','控制权保留与退出','标的股东入股上市公司']],
+ '08':['交割实施','用什么节点确认交割？',['工商与股东名册登记','证券过户与控制权移交','交割前置条件','分步与同步交割','价款与交接联动','股本或交割范围调整','签约与交割披露']],
+ '09':['交易时点财务','财务口径如何衔接？',['过渡期损益划分','原持股重估','追溯调整与合并范围','报表、审计与购买日']],
+ '10':['剩余股权','未收购的部分怎么处理？',['继续收购至全资','保留少数股权','出售后保留权益','后续收购与定价权','处置限制与履约保障','增持及权益归集','转让剩余股权并退出']],
+ '11':['人员与整合','谁留任、谁经营、谁监督？',['团队留任与经营授权','董事会与高管调整','团队激励','业务与管理整合']],
+ '12':['履约跟踪','交割后还要跟踪什么？',['付款与交付','业绩兑现与追偿','担保与承诺接续','股权与表决权变动']],
+ R1:['监管与问询','监管关注影响了哪些决策？',['产业逻辑与整合','估值、资金与承诺','治理与投资者保护','监管审批与标准认定','方案调整与生效顺序','问询与回复进度']]
+};
+const groupKeys=['07','03','04','05','06','08','09','10','11','12','R1'];
+const gTitle=(k,i)=>researchMenu[k][2][i];
+const marketRules={
+ '03':[/受让|现金收购|老股|股权收购|股份收购|股权转让|境外股权|底层公司|分组签约/,/增资.*(互为|受让)|老股.*(增资|稀释)|受让.*增资|转让.*增发|转让.*增资|认购新股/,/^增资/,/股份及现金|发行股份|可转债|换股|全股份/,/要约|竞买|司法|摘牌|竞拍/,/出售/,/置换|资产收购|重整|分立|置出|吸收合并|注入/,/无偿划转|互转|双向股权/],
+ '04':[/差异|分组|两组|两档|分别定价|不同卖方|分层|多轮/,/增资投前|增资单独|增资发行价分列/,/未来价款|增量利润|或有对价|销量|浮动/,/调整|调价|重新定价|增资纳入|除息|扣除分红/,/无偿|零价|一元|承债|认缴责任/,/评估|定价依据|同一估值|老股(?:独立)?定价|综合估值|收益法/,/收益率/],
+ '05':[/分期|阶段性|尾款与|分批|按期|分次|期款|挂钩|五期/,/分组|按卖方|组合|分层认购|股份对价|现金对价|机构股款|管理层股款/,/留置|共管|监管尾款|担保款|托管调价/,/抵债|抵销|转增资|产品支付/,/贷款|配套|质押|融资|垫付/,/资金支付节点|付款|股权受让|转让|支付|增资|股款|现金收购|交割|首期|直接|保证金/],
+ '06':[/承诺|业绩|补偿|口径|折旧|考核|利润/,/尾款|扣抵|抵扣|冲抵|分期|共管|专项审核|交付|补偿顺序/,/减值|过渡|亏损/,/超额|奖励|计奖|应收增速/,/锁定|转让限制|禁质押|限售|解锁|不减持/,/解约|尽调|退出/],
+ '08':[/工商|登记|名册|执照/,/证券过户|股份过户|控制权|表决权|过户后锁定|股权过户/,/解押|解除质押|注销股权质押|清理|取证|交割前|放弃|审批|审议|先决条件/,/同步|分批|两批|第二笔|分步|分期/,/尾款|收款|付清|价款|股款|印章|欠款|交接|定金|付款/,/库存股|剔除|份额调整|总数变动|调整|比例|实际要约量|标的设立/,/收购签约|老股协转|交易交割|交割凭证|交割|承接|完成|披露/],
+ '09':[/过渡|损益/,/重估|分步/,/同一控制|合并范围|追溯|比较期/,/审计|财务|报表|审阅|购买日|交易时点|主营|净资产/],
+ '10':[/全资|全部股权|全部权益|收回/,/少数股东|保留少数|留股|保留股权/,/退出后|出售后/,/选择权|协商|可收购|价格|评估值|定价/,/限制|约束|保障|处置|解锁|质押/,/增持|合并核算|少数股权|余股处理|少数权益/],
+ '11':[/留任|自主|日常经营|原团队|原股东|留用|服务期/,/董事|高管|治理|任命|总经理|改组/,/奖励|激励|分成/,/管理|业务|整合|运营|客户维护/],
+ '12':[/付款|义务|支付|交付|股款|价款|共管|尾款|增资|结算/,/补偿|应收|减值|承诺期|考核|业绩/,/保障|注销|接续|质押|担保/,/转让|减持|弃权|锁定|过户|持股|表决权/],
+ R1:[/产业|整合|跨界|经营逻辑/,/估值|定价|现金流|资金|补偿/,/内幕|投资者|治理/,/审批|标准|监管核准/,/调整|管理层收购|修订|剔除|生效/,/问询|回复/]
+};
+const awardName='荣旗科技—德祺顺';
+const isRq=c=>c.name.includes('荣旗科技')&&c.name.includes('德祺顺');
+const selectList=[{"name":"*ST集友—江苏慧聚药业50.76%股权","title":"现金买控股权，卖方另接上市公司老股","problem":"现金收购完成后，如何让原股东继续分享整合收益？","design":"集友以现金收购慧聚药业50.76%股权，分五期支付，后三期可扣未付补偿。两名卖方另从集友原控股股东手中各买入集友5.0526%股份，老股先于标的过户。","insight":"卖方持有上市公司股份后，也要承担整合后的股价波动。两笔交易应分别算账，老股转让款由原股东收取。","source":"https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12635617&stockid=603429","dim":"07","tag":"现金取得控股权并由原股东另转老股","match":"[\"M092  有创新安排 ｜ 06 控制权 · 现金取得控股权并由原股东另转老股。现金分五期支付60%、20%、10%、5%、5%，过户公告时已付80%。最后三期可扣减尚未支付的补偿款。卖方中的黄华、毕伟国另各受让上市公司5.0526%股份，9月1日先完成老股过户。\",\"上市公司以现金取得控股权，原控股股东以转让老股让两名卖方入股，老股价款单独核算。\"]"},{"name":"银宝山新—惠州科技","title":"持股降至40.8%，仍保留多数表决权","problem":"上市公司出售部分股权后，如何让子公司继续并表？","design":"原股东按各自持股比例合计转让20%。银宝山新持股从51%降至40.8%，与持股20%的受让方签下一致行动协议，合计控制60.8%的表决权，并能提名过半董事。","insight":"股东会票数和董事提名权共同支持控制权延续。若一致行动协议终止，需重新评估控制依据。","source":"https://static.cninfo.com.cn/finalpage/2026-12-18/1225731198.PDF","dim":"07","tag":"部分退出后保留多数表决权","match":"[\"M008  有创新安排 ｜ 06 控制权 · 部分退出后保留多数表决权。原股东按各自比例共同向岑鼎科技转让20%，上市公司持股由51%降至40.8%。\",\"与持股20%的受让方签署一致行动协议，合计控制60.8%表决权，并能提名过半董事，子公司继续并表。\"]"},{"name":"嘉亨家化—杭州拼便宜及一致行动人收购","title":"卖方先弃权，买方再用要约增持过半","problem":"首次受让不到三成股份，如何衔接两次交割之间的控制权？","design":"5月26日，收购方及一致行动人合计受让29.70%，卖方曾本生放弃25.79%表决权。7月31日公告确认，部分要约再取得21.10%，合计持股达50.80%。","insight":"弃权先缩小卖方能投票的股份范围，要约再增加买方持股。若要约收购不足预期，仍需核对弃权期限和恢复条件。","source":"https://static.cninfo.com.cn/finalpage/2026-07-31/1225448110.PDF#page=1","dim":"07","tag":"从协议控制过渡到持股过半","match":"[\"M248  有创新安排 ｜ 06 控制权 · 从协议控制过渡到持股过半。5月26日三方协议受让合计29.70%取得控制，曾本生放弃25.79%表决权。7月31日公告确认要约取得21.10%，合计50.80%。\",\"在两次交割之间用卖方弃权保持票数优势，后续以部分要约实现一致行动人合计持股过半。\"]"},{"name":"共进股份—唐山工控收购","title":"先受托投票，再用两种增持方案接续","problem":"直接持股只有11.1849%，委托投票结束后如何延续控制？","design":"唐山工控另受托行使14.9136%的表决权，合计可行使26.0985%。委托最迟于2027年6月30日终止，约定的解禁股受让或新股认购协议如提前生效，委托提前结束。","insight":"两种增持方案提供了选择。还需核查新协议生效与实际取得投票权之间是否存在时间差。","source":"https://static.cninfo.com.cn/finalpage/2025-12-29/1224902534.PDF#page=3","dim":"07","tag":"委托期限与两种增持路径衔接","match":"[\"M403  有创新安排 ｜ 06 控制权 · 委托期限与两种增持路径衔接。首次受让11.1849%，并受托行使14.9136%的表决权，合计26.0985%。公司从无实控人变为唐山市国资委控制。\",\"委托最迟在2027年6月30日终止。约定的解禁股受让或认购新股协议如提前生效，委托提前退出。\"]"},{"name":"思林杰—深圳威湃","title":"同价收购，管理层尾款先抵业绩补偿","problem":"机构希望及时退出，管理层还要对未来业绩负责，付款如何兼顾两方？","design":"思林杰以相同单价收购老股。机构分两次各收50%，管理层按50%、30%、20%收款。管理层后两笔合计约4,997万元，分别待2027年、2028年审计后先扣补偿款，缺口再用现金补足。","insight":"差异体现在何时收钱。未付股款能减少买方另行追偿的金额，但2026年度的补偿仍要单独收取。","source":"https://static.cninfo.com.cn/finalpage/2026-12-12/1225722082.PDF","dim":"05","tag":"按卖方分组付款，尾款抵补偿","match":"[\"M001  有创新安排  ｜  04 资金安排 · 按卖方分组付款，尾款抵补偿。思林杰以2.16亿元取得90%股权，进入高速光通信测试领域。机构分两次各收50%，管理层按50%、30%、20%分批收款，创始人保留董事长职务。2026年12月22日公告确认工商变更。\",\"管理层后两笔转让款合计约4,997万元，分别待2027年、2028年审计后支付。当年触发补偿先扣股款，缺口现金补足，减少买方另行追款的风险。\"]"},{"name":"永达股份—江苏金源高端装备有限公司49%股权","title":"两轮收购错开计奖，回款质量共同把关","problem":"先买51%再买49%，两段业绩承诺期重叠，如何避免重复奖励？","design":"前次奖励考核2025至2027年，后次只计2028年超额。2025至2028年应收账款（含合同资产）累计增速与营收累计增速之比若超过140%，两轮奖励合计减半。","insight":"错开年度可避免同一笔利润重复计奖。两轮奖励共用应收增速指标，也会影响团队放宽赊销条件的动力。","source":"https://static.cninfo.com.cn/finalpage/2026-11-07/1225660679.PDF#page=203","dim":"06","tag":"两轮收购错开奖励年度","match":"[\"M005  有创新安排  ｜  05 对赌与条款 · 两轮收购错开奖励年度。永达原持51%，此次以6.958亿元购入余股，70%用股份、30%用现金支付。12月18日完成过户，新增权益为49%。发股和付款待跟踪。\",\"前次奖励仍考核2025至2027年，本次只奖2028年超额，避免重叠计奖。若2025至2028年应收账款（含合同资产）累计增速与营收累计增速之比超过140%，两次奖励合计减半。\"]"},{"name":"华天科技—华羿微电子股份有限公司100%股份","title":"分两道门槛决定何时拿股、何时解锁","problem":"标的过户后，如何让承诺方继续关注承诺期满后的经营表现？","design":"华天电子集团的后期股份待承诺期满、应补偿事项履行后发行。解锁还要求承诺期后单年扣除股份支付费用后的净利润首次达到2.5亿元，且不得早于首期锁定期届满。","insight":"发行条件约束补偿履行，解锁条件继续考查后续业绩。评估卖方可变现时间时，两道条件要分别测算。","source":"https://static.cninfo.com.cn/finalpage/2026-12-02/1225700386.PDF#page=18","dim":"06","tag":"股份分期发行并设置承诺期后解锁条件","match":"[\"M085  有创新安排 ｜ 05 对赌与条款 · 股份分期发行并设置承诺期后解锁条件。向27名股东发行股份及支付现金。现金35,920.72万元，首期股份211,722.87万元，后期股份51,956.41万元。对华天电子集团分期发股，其他选择股份支付的交易方一次发行。标的已过户，后期对价须按协议履行。\",\"华天电子集团后期股份在承诺期满、应补偿事项履行后发行。解锁另看承诺期后单年扣除股份支付费用后的净利润首次达到2.5亿元，且不得早于首期锁定期届满。\"]"},{"name":"欧科亿—永鑫精工","title":"老股分两档定价，新增资本另算","problem":"同一标的，有人愿意承诺业绩，有人只出售股权，新增资金又要留给企业，怎么定价？","design":"欧科亿受让永鑫精工老股，承诺组按6.29亿元估值，非承诺组按4亿元估值。另以7亿元投前估值增资2.5亿元，第三笔增资与业绩达标挂钩，两步完成后持股51%。","insight":"分档老股价格体现不同的卖方责任。增资款进入标的，分析时需将股东所得和企业获得的资金分开。","source":"https://static.cninfo.com.cn/finalpage/2026-08-27/1225510069.PDF#page=9","dim":"04","tag":"按业绩承诺分组定价","match":"[\"刀具产业链延伸。2026-11-05披露工商变更完成，自11月并表，已付老股款及前两笔增资款。本次交易公开问询暂未检得。\",\"按卖方是否承担业绩承诺定价。承诺方按6.29亿元估值，非承诺方按4亿元估值，新增股份另按投前7亿元定价。\"]"},{"name":"凌玮科技—江苏辉迈","title":"同一项利润考核决定余股价格和购买权","problem":"先取得控股权，如何避免经营不及预期时仍须照价收购余股？","design":"凌玮科技先收购江苏辉迈70%股权，剩余30%按2026至2027年累计净利润确定价格。累计净利润低于900万元时，买方可放弃购买，卖方承担约定的转让义务。","insight":"同一指标既决定余股价格，又影响买方是否继续收购。测算总投入时应分别列出继续收购和放弃购买两种情形。","source":"https://static.cninfo.com.cn/finalpage/2026-01-08/1224922740.PDF","dim":"10","tag":"余股价格与购买选择权联动","match":"[\"M382  有创新安排 ｜ 09 剩余股权 · 余股价格与购买选择权联动。陈光荣出售70%，刘亚持有的30%留待2026至2027年业绩考核后处理。\",\"两年累计净利润决定余股价格。若低于900万元，买方可放弃购买，卖方承担约定的转让义务。\"]"},{"name":"新锐股份—慧联电子","title":"卖方拟注销，收款权与补偿义务一起转移","problem":"标的已交割，卖方基金准备注销，尚未兑现的补偿由谁承担？","design":"新锐股份取得慧联电子80%股权后，交易各方另签补充协议。慧聚基金拟注销，剩余收款权和补偿义务一并由河南九日旭承接，另设无限连带责任。后续付款同时要求业绩达标、对外担保解决。","insight":"把收款权与责任交给同一主体，便于跟踪后续履约。实际保障程度仍取决于承接方和连带责任人的履约能力。","source":"https://static.cninfo.com.cn/finalpage/2026-10-30/1225642734.PDF","dim":"12","tag":"卖方注销后承诺由专人接续","match":"[\"M070  有创新安排 ｜ 11 履约跟踪 · 卖方注销后承诺由专人接续。2026年8月取得慧联电子80%股权，部分卖方拟注销，交易各方另签补充协议。\",\"慧聚基金拟注销，将剩余收款权和补偿义务一并转由河南九日旭承接，另设无限连带责任。后续付款同时取决于业绩达标和对外担保解决。\"]"},{"name":"道恩股份—道恩越南","title":"过户在先，收齐股款前由第三方保管印章","problem":"境外登记已经变更，卖方尚未收到全部价款，期间谁能动用账户？","design":"道恩越南的协议将足额收款设为交割条件。自登记证换发至卖方确认收齐价款，中立第三方保管印章、数字证书和银行动态口令设备。","insight":"集中保管关键凭证可限制单方操作账户。登记完成只能证明登记环节，卖方实际收款日仍需核实。","source":"https://static.cninfo.com.cn/finalpage/2026-02-03/1224963318.PDF#page=7","dim":"08","tag":"登记至收款期间由第三方保管印章","match":"[\"M421  有创新安排  ｜  07 交割实施 · 登记至收款期间由第三方保管印章。先分立塑料混炼造粒业务，再由道恩新加坡受让100%。道恩集团披露12月17日交接开业，22日公告确认登记，修订价为14,904,478美元。合同以卖方收款为交割条件，具体收款日未单独披露。\",\"约定从登记证换发到卖方确认足额收款，由中立第三方保管印章、数字证书及银行动态口令设备，限制登记和付款不同步时单方动用账户的风险。\"]"},{"name":"胜业电气—河南华佳新材料技术有限公司51.0189%股权","title":"收购后把买方的同类业务交给标的管理","problem":"收购方和标的都有镀膜业务，谁负责统一运营？","design":"胜业电气收购河南华佳51.0189%股权，取得3个董事席位，委派高管和财务负责人。胜业原有镀膜资产及人员转入标的广东分公司，由标的统一管理镀膜业务。","insight":"买方通过董事和财务岗位参与治理，标的负责专业运营。资产和员工一同转移，让业务分工可以落到具体经营主体。","source":"https://www.bse.cn/disclosure/2026/2026-06-18/3deff7e6186d4e48ae823c43ab1a73b7.pdf#page=56","dim":"11","tag":"收购后由标的统一管理原有镀膜业务","match":"[\"M320  有创新安排 ｜ 10 人员与整合 · 收购后由标的统一管理原有镀膜业务。以现金购买控股权，同步取得3个董事席位并委派1名高管、1名财务负责人。公司6月公告披露合并后业务分工。工商变更与管理层调整同步完成。原有镀膜资产和人员随业务转入标的广东分公司，总部集中于薄膜电容器及电能质量治理产品。\",\"由被收购公司管理收购方原有同类业务，同步转入资产和员工，用明确的资源归属落实整合。\"]"}];
+const regularTitle=x=>/^(详见主公告|待核|未披露|无|不适用|—|常规交易|待核实|未查到|未单列|未进一步核实余股安排。)$/.test(x);
+const plainBody=(...ss)=>uniq(ss.map(clean).filter(x=>x&&!regularTitle(x))).join(' ');
+function classifyKey(k,title){
+ const rules=marketRules[k],order={
+ '03':[7,4,5,1,2,3,6,0],'04':[4,6,0,1,2,3,5],'05':[2,3,4,1,0,5],'06':[3,2,4,1,5,0],'08':[2,4,5,3,1,0,6],'10':[4,3,2,1,0,5],'11':[2,0,1,3],'12':[2,3,1,0],R1:[4,3,0,1,2,5]}[k];
+ if(!rules)return -1;
+ return (order||rules.map((_,i)=>i)).find(i=>rules[i].test(title))??-1;
+}
+let groupedDB,curatedMap,newTax;
+function makeIndex(){
+ if(groupedDB===db)return newTax;
+ indexPoints();
+ const out=groupKeys.map(k=>({k,name:researchMenu[k][0],question:researchMenu[k][1],groups:researchMenu[k][2].map((name,i)=>({k,i,name,ids:new Map()})),seen:new Set(),missing:[]}));
+ const dims=new Map(out.map(d=>[d.k,d]));
+ const chosen=new Map();
+ for(const c of db.cases){
+   const annual=c.annual?textrow(c.annual):[],akey=annualCode(annual[5]||''),ex=plainBody(annual[8],annual[9])||c.b[10],link=c.source?.url||c.annual?.[16]?.url||'';
+   const pick=selectList.find(o=>o.name===c.name&&c.terms[o.dim]?.tags?.includes(o.tag)&&o.match===JSON.stringify([c.b[10],c.terms[o.dim].desc]));
+   if(pick)chosen.set(c,pick);
+   if(isRq(c)&&c.b[8]===56160&&c.b[9]===.6&&/5\.001/.test(annual.join(' ')+c.b[10])&&/老股过户待核/.test(c.b[10]))chosen.set(c,rqBrief);
+   function add(k,i,title,body,url='',basis='',ref=null){
+     const dim=dims.get(k);if(!dim)return;
+     const g=dim.groups[i]; if(!g){if(title)dim.missing.push({id:c.id,title});return}
+     if(!body||regularTitle(body))return;
+     const item=g.ids.get(c.id)||{c,k,i,parts:[],refs:[],source:url||link};
+     if(!item.parts.some(p=>p.title===title&&p.body===body))item.parts.push({title,body,url:url||link,basis});
+     if(ref&&!item.refs.some(x=>x[0]===ref[0]&&x[1]===ref[1]))item.refs.push(ref);
+     g.ids.set(c.id,item);dim.seen.add(c.id);
+   }
+   for(const m of powerRecords(c)){
+     const i=researchMenu['07'][2].indexOf(m.group);if(isRq(c)&&chosen.has(c))continue;
+     add('07',i,m.detail,m.body,m.source,m.basis);
+   }
+   if(isRq(c)&&chosen.has(c)){
+     const rr=[
+       ['07',0,'现金取得德祺顺 60% 股权','荣旗科技向吴晓兰购买德祺顺 60% 股权。德祺顺已完成工商变更，成为控股子公司。',1],
+       ['07',4,'荣旗提名唯一董事，蒋博负责经营','业绩承诺期内，荣旗提名唯一董事并监督。蒋博任总经理，决定业务人员聘任、绩效、薪酬和业务管理。',0],
+       ['07',6,'保留标的 40%，另拟受让上市公司 5.001%','蒋博保留德祺顺 40% 股权，拟以自有资金受让荣旗科技两名实控人合计 349 万股。过户登记后 18 个月内不得减持、质押或另设权利限制。',2],
+       ['06',4,'拟受让的上市公司股份锁定 18 个月','锁定期从中登过户登记日起算，限制减持、质押及设置其他限制性权利。',2],
+       ['06',0,'累计利润分档补偿','吴晓兰和蒋博共同承诺 2026 至 2028 年累计实现净利润 2.34 亿元，采用扣非前后孰低口径。',0],
+       ['10',4,'以保留的 40% 股权担保履约','收购协议约定，蒋博以其持有的德祺顺 40% 股权提供质押担保。',0],
+       ['11',0,'经营授权与监督并存','承诺期内蒋博任总经理，可决定业务管理事项，荣旗有权监督。',0],
+       ['05',0,'五期支付，后三期与审计及补偿挂钩','现金收购款按 30%、40%、10%、10%、10% 分期支付，后三期各 5,616 万元，须满足审计及补偿等条件。',0],
+       ['08',0,'工商变更完成，登记日未列明','12 月 17 日公告确认德祺顺已完成工商变更，具体登记日未披露。',1]
+     ];
+     rr.forEach(([k,i,t,d,s])=>add(k,i,t,d,rqSources[s][1],'公司公告'));
+   }
+   const conditions=plainBody(annual[8],annual[9])||c.b[10];
+   if(c.b[2]==='股份及现金收购')add('05',1,'股份与现金组合支付',conditions,link,'交易结构');
+   const staged=/分[二两三四五六七八九]期|分期(?:预付|直接收款|支付|付款)|首期与次期|后三期支付|付剩余50%|第二笔转让款|五期支付|尚有.{1,12}按约定条件支付/;
+   const basket=/共管账户|监管账户|共管款/;
+   if(staged.test(conditions))add('05',0,'分期支付',conditions,link,'交易概况');
+   if(basket.test(conditions))add('05',2,'资金共管或监管',conditions,link,'交易概况');
+   for(const k of groupKeys){
+     if(k==='07')continue;
+     const rows=c.rows[k]||[],items=c.terms[k]?.items||[],hasAnnual=k===akey;
+     const facts=[...items];
+     if(hasAnnual&&annual[6]&&!facts.some(x=>x.tag===annual[6]))facts.push({tag:annual[6],desc:ex});
+     for(const x of facts){
+       let i=classifyKey(k,x.tag);
+       if(k==='03'&&i<0)continue;
+       if(k==='05'&&staged.test(x.tag+' '+x.desc))add('05',0,x.tag,x.desc||ex,link,'案例条款');
+       if(k==='05'&&basket.test(x.tag+' '+x.desc))add('05',2,x.tag,x.desc||ex,link,'案例条款');
+       if(k==='06'&&/扣留尾款|优先扣抵|分期发行/.test(x.tag))add(k,1,x.tag,x.desc||ex,link,'案例条款');
+       if(k==='09'&&x.tag==='过渡损益与合并口径'&&!/损益|利润|亏损/.test(x.desc||ex))i=3;
+       if(k==='10'&&/退出后保留权益|增持及余股处理/.test(x.tag)&&rows.length)continue;
+       add(k,i,x.tag,x.desc||ex,link,items.includes(x)?'案例条款':'年度增补');
+     }
+     if(k==='03'){
+       const t=c.b[2],i=classifyKey(k,t);if(i>=0)add(k,i,t,ex,link,'交易结构');
+       continue;
+     }
+     for(let j=0;j<rows.length;j++){
+       const r=rows[j],t=clean(r[{R1:4,'05':5,'10':2}[k]??1]),url=r.at(-1)?.url;
+       const body=plainBody(...r.slice(k==='10'?3:k==='05'?6:k==='08'?2:k==='R1'?5:2,-1).filter(x=>typeof x==='string'));
+       if(k==='08'&&t==='交易交割'){
+         if(!facts.length||facts.every(x=>classifyKey(k,x.tag)<0))add(k,6,annual[11]||'完成披露',ex,url,'交割实施',[k,j]);
+         continue;
+       }
+       if(k==='09'){
+         if(r[1]&&r[2]&&r[3]){
+           const description=[r[1]+' '+r[2]+'，'+r[3],...[4,5,7].map((p,i)=>typeof r[p]==='number'?['营业收入','净利润','总资产'][i]+' '+r[p].toLocaleString('zh-CN',{maximumFractionDigits:5})+' 万元':'')].filter(Boolean).join('。');
+           add(k,3,r[1]+' · '+r[2],description,url,'交易时点财务',[k,j]);
+         }
+         continue;
+       }
+       if(k==='10'&&/未披露|不适用/.test(t))continue;
+       let i=classifyKey(k,t);
+       if(k==='10'&&t==='增持及余股处理')i=Number(r[1])>0||/保留少数|仍有余股|保留.{0,6}%/.test(body)?1:r[1]===0||/全资|取得全部权益/.test(body.replace(/全资子公司/g,''))?0:5;
+       if(k==='10'&&t==='退出后保留权益'&&/全部退出/.test(body)){add(k,6,'出售后全部退出',body,url,'剩余股权',[k,j]);continue}
+       if(k==='10'&&t==='退出后保留权益'&&!/保留|仍持|降至/.test(body)&&!(Number(r[1])>0))continue;
+       if(k==='06'&&/扣留尾款|优先扣抵|分期发行/.test(t))add(k,1,t,body||ex,url,'对赌与条款',[k,j]);
+       if(k==='05'){
+         if(staged.test(t+' '+body)){add(k,0,t,body||ex,url,'资金安排',[k,j]);if(i===5)i=0}
+         if(basket.test(t+' '+body)){add(k,2,t,body||ex,url,'资金安排',[k,j]);if(i===5)i=2}
+       }
+       if(k==='05'&&i<0)i=classifyKey(k,r[1]);
+       if(k==='05'&&i===5&&/分期|分批|分[两二三四五]次|第二期|分[两二三四五]期/.test(body))i=0;
+       if(k==='05'&&i===5&&/共管|托管账户/.test(body))i=2;
+       if(k==='05'&&i===5&&/抵销|抵偿|抵债/.test(body))i=3;
+       if(k==='05'&&i===5&&/配套融资|募集配套|并购贷款/.test(body))i=4;
+       if(k==='R1'&&!t)continue;
+       if(k==='05'&&i!==5&&i>=0)dims.get(k).groups[5].ids.delete(c.id);
+       if(k==='10'&&t==='增持及余股处理'&&i!==5)dims.get(k).groups[5].ids.delete(c.id);
+       if(k==='08'&&t!=='交易交割'&&i>=0&&i!==6&&dims.get(k).groups[6].ids.get(c.id)?.parts.every(a=>a.title==='交易交割'))dims.get(k).groups[6].ids.delete(c.id);
+       if(!regularTitle(t))add(k,i,t,body||ex,url,researchMenu[k][0],[k,j]);
+     }
+   }
+ }
+ for(const dim of out){
+   if(dim.k==='05')for(const g of dim.groups.slice(0,5))for(const id of g.ids.keys())dim.groups[5].ids.delete(id);
+   dim.seen=new Set(dim.groups.flatMap(g=>Array.from(g.ids.keys())));
+   for(const g of dim.groups) for(const el of g.ids.values()){
+     const c=el.c;
+     el.search=lower([dim.name,g.name,dim.k==='07'&&g.i===6&&/另行受让|另拟受让/.test(el.parts[0].title)?'协议转让 协转 老股':'',txt(c.annual?.[0]),txt(c.annual?.[1]),c.name,...el.parts.flatMap(p=>[p.title,p.body]),chosen.get(c)?.title].join(' '));
+   }
+ }
+ newTax=out;groupedDB=db;curatedMap=chosen;
+ return out;
+}
+const rqSources=[
+ ['收购协议摘要 · 第 8–20 页','https://static.cninfo.com.cn/finalpage/2026-11-11/1225666059.PDF'],
+ ['工商变更完成公告','https://file.finance.sina.com.cn/211.154.219.97%3A9494/MRGG/CNSESZ_STOCK/2026/2026-12/2026-12-17/9178ACBFF9-2616D51F6E9130DC85DA6647A13E4830.PDF'],
+ ['协议转让公告 · 第 1–6 页','https://file.finance.sina.com.cn/211.154.219.97%3A9494/MRGG/CNSESZ_STOCK/2026/2026-12/2026-12-18/9178ACBFF9-55C54EAE20AB53BF56D4F9C722E58D02.PDF'],
+ ['蒋博简式权益变动报告书','https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?CompanyCode=82573401&gather=1&id=12771062'],
+ ['集友交易核查意见 · 第 13 页','https://static.cninfo.com.cn/finalpage/2026-10-10/1225599627.PDF#page=13'],
+ ['集友资产过户报告书','https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12635617&stockid=603429']
+];
+const rqBrief={name:awardName,dim:'07',title:'收购方控股，经营者拟入股上市公司',problem:'买方拿到控制权后，如何让经营者既对标的业绩负责，又关心整合后的整体价值？',design:'荣旗向吴晓兰买下德祺顺 60% 股权。蒋博保留 40% 并负责经营，另签协议受让荣旗 5.001% 老股，约定过户后锁定 18 个月。',insight:'若协转完成，经营者将同时持有两家公司的股权。标的股权质押保障履约，上市公司股份锁定延长利益关联。两份协议的收款人、付款人和生效条件各自独立披露。',source:rqSources[0][1]};
+const storySteps=[
+ ['买下控制权','谁退出，谁继续经营？','荣旗用 5.616 亿元现金向吴晓兰购买德祺顺 60% 股权。蒋博保留其原有 40%。承诺期内，荣旗提名唯一董事，蒋博担任总经理，决定业务用人、考核、薪酬及经营事项，荣旗有权监督。','治理与经营分工','买方掌握治理权，承担业绩承诺的经营者仍能调动业务资源。要核清哪些事项属于日常经营，哪些仍需股东批准。',[0,1]],
+ ['留股担保','承诺落空，买方靠什么追偿？','收购款分五期支付，后三期各 5,616 万元，须满足相应审计、补偿等条件。吴晓兰和蒋博共同承诺业绩，蒋博另约定将保留的德祺顺 40% 股权质押给荣旗。','两道履约保障','尚未支付的交易价款和约定质押的标的股权提供了不同保障。若标的经营恶化，股权担保价值也可能同步下降，仍需跟踪质押登记和实收补偿。',[0]],
+ ['拟入股荣旗','经营者为什么还要买上市公司老股？','蒋博拟用自有资金向汪炉生、钱曙光受让荣旗 349 万股，合计 5.001%，每股 54.53 元。拟转让价款 1.903097 亿元，由两名转让方收取。荣旗的控制权保持不变。','经营者与上市公司共同承担波动','若股份完成过户，蒋博将同时持有标的和上市公司的股权。老股转让无需增发。两层持股可能增强其参与整合的动力，协同效果仍需业绩验证。',[2,3]],
+ ['锁定与执行','两层股权，一边要质押，一边禁止质押','对德祺顺，收购协议约定以蒋博的 40% 股权担保履约。对荣旗，蒋博承诺自中登过户登记日起 18 个月内，不减持、不质押、不设置其他限制性权利。','两种约束服务不同目的','前者给买方提供追偿保障，后者限制经营者短期退出和再融资。锁定起算取决于股份过户，不能从签约日倒推解禁日。',[0,2]],
+ ['同类对照','同样是受让约 5%，两案绑定了谁？','集友收购慧聚药业，卖方黄华和毕伟国各受让上市公司 5.0526% 老股，先完成股份过户，锁定 36 个月。荣旗案的拟受让人则是保留德祺顺 40% 的经营者蒋博。','比较交易设计','比较时先区分退出的卖方和继续经营的股东，再看现金由谁支付、股份何时交割、锁定期覆盖多久。相近的比例可以对应不同的履约安排。',[4,5,2]]
+];
+const keyLinks=a=>a.map(i=>src({v:rqSources[i][0],url:rqSources[i][1]})).join('');
+const flowRow=(a,b,c,n)=>'<div class="txLane"><b>'+a+'</b><div><span>'+b+'</span><i></i><small>'+n+'</small></div><b>'+c+'</b></div>';
+const splitEquity=()=>'<div class="txSplit"><span><b>60%</b> 荣旗科技</span><span><b>40%</b> 蒋博</span></div>';
+function storyGraphic(i){
+ switch(i){
+ case 0:return '<h3>德祺顺  ·  工商变更已完成</h3>'+splitEquity()+flowRow('吴晓兰','德祺顺 60%','荣旗科技','收款 5.616 亿元')+'<div class="txRule">荣旗提名唯一董事　／　蒋博负责经营</div>';
+ case 1:return '<h3>收购价款  ·  5.616 亿元</h3><div class="txMoney">'+[30,40,10,10,10].map((v,i)=>'<span style="flex:'+v+'">'+v+'%</span>').join('')+'</div><div class="txTriplet">'+[['2026','3,600'],['2027','7,800'],['2028','12,000']].map(([y,v])=>'<span>'+y+' 年<b>'+v+'</b>万元</span>').join('')+'</div><div class="txRule">承诺净利润合计 2.34 亿元，按归母净利润扣非前后孰低计算。</div>';
+ case 2:return '<h3>荣旗科技  ·  协议已签，过户待确认</h3>'+flowRow('汪炉生','226.5 万股','蒋博','占 3.246%')+flowRow('钱曙光','122.5 万股','蒋博','占 1.755%')+'<div class="txRule">协转按 30% / 30% / 40% 分期付款，后两期与过户确认相连。</div>';
+ case 3:return rqDates();
+ case 4:return duoTable();
+ }
+}
+function rqDates(){return '<div class="txDates">'+[['11.10','荣旗签署现金收购协议'],['11.26','股东会通过收购议案'],['12.16','两名实控人与蒋博签署协转协议'],['12.17','披露德祺顺已完成工商变更'],['12.18','披露协转，尚需合规确认与过户'],['过户日','锁定 18 个月，起算日待确认']].map(a=>'<div><b>'+a[0]+'</b><span>'+a[1]+'</span></div>').join('')+'</div><p class="txHint">2026 年。工商完成公告未列具体登记日，无法判定工商登记与协转签约的确切先后。</p>'}
+function duoTable(){return '<table class="txDuo"><thead><tr><th>对照项</th><th>荣旗科技</th><th>集友股份</th></tr></thead><tbody>'+[['收购比例','德祺顺 60%','慧聚药业 50.76%'],['受让人','留股经营者蒋博','卖方黄华、毕伟国'],['上市公司老股','合计 5.001%','各 5.0526%'],['锁定期','过户起 18 个月','过户起 36 个月'],['协转进度','已签约，待确认过户','9 月 1 日已过户']].map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>'}
+function studyDeck(c,idx=0){
+ makeIndex();
+ const o=curatedMap.get(c);if(!o)return goDetail(c.id);
+ const list=o===rqBrief?storySteps:[[gTitleFor(c,o),o.problem,o.design,'分析与边界',o.insight,[]]];
+ openDeck(list.map(([tag,title,fact,topic,insight,links],i)=>({c,d:{fig:'generic',k:o.dim,point:true,tag,title,heading:title,change:fact,win:insight,refs:[],voice:[o.name,title,fact,insight].join(' '),study:{o,i,topic,links}}})),idx,false);
+}
+function gTitleFor(c,o){
+ const dim=makeIndex().find(d=>d.k===o.dim);return dim?.groups.find(g=>g.ids.has(c.id))?.name||dim?.name||'交易安排';
+}
+function studySlide(c,d){
+ const {o,i,topic,links}=d.study,rq=o===rqBrief;
+ return '<section class="txLesson"><div class="txTalkCopy"><div class="txEyebrow">'+esc(short(c))+'　/　'+esc(d.tag)+'</div><h1 id="lessonHeading" tabindex="-1">'+esc(d.title)+'</h1><p>'+esc(d.change)+'</p><section><b>分析 · '+esc(topic)+'</b><p>'+esc(d.win)+'</p></section></div><aside class="txGraph">'+(rq?storyGraphic(i):'<h3>'+esc(o.name)+'</h3><p class="txQuote">'+esc(o.title)+'</p><div class="txRule">交易对价　'+amountsLabel(c)+'</div>')+'<footer>'+(rq?keyLinks(links):src({v:'主公告',url:o.source}))+'</footer></aside></section>';
+}
+function featureDetail(c){
+ makeIndex();const o=curatedMap.get(c);if(!o)return '';
+ if(o!==rqBrief)return '<section class="txFeature compact"><div><small>创新精选</small><h2>'+esc(o.problem)+'</h2><p>'+esc(o.design)+'</p><p><b>分析与边界　</b>'+esc(o.insight)+'</p></div>'+btn('txStudy:'+c.id,icon('Play',15)+'讲解设计','btn primary')+'</section>';
+ return '<section class="txFeature"><div class="txHeroHead"><div><small>创新精选　/　两层持股</small><h2>同一个人，在两家公司承担不同责任</h2></div>'+btn('txStudy:'+c.id,icon('Play',15)+'分步讲解 · 5 页','btn primary')+'</div><div class="txBlocks"><div><h3>标的层 · 德祺顺</h3>'+splitEquity()+'<p>荣旗向吴晓兰收购 60%。蒋博保留 40%，约定以该股权提供质押担保。承诺期内，荣旗提名唯一董事，蒋博任总经理，负责业务管理。</p></div><div><h3>上市公司层 · 荣旗科技</h3>'+flowRow('两名实控人','拟转让 5.001%','蒋博','349 万股')+'<p>蒋博拟以自有资金受让老股。约定自过户起 18 个月内不减持、不质押、不设置其他限制性权利。</p></div></div><div class="txComment"><b>分析</b>若过户完成，蒋博既对德祺顺的业绩承担责任，也将分享荣旗整合后的价值变化。现有披露不足以认定两笔交易互为前提或收购款回流。</div><details><summary>展开签约、交割与锁定时间线</summary>'+rqDates()+'</details><details><summary>对照集友股份的 36 个月锁定安排</summary>'+duoTable()+keyLinks([4,5])+'</details><div class="txLinks">'+keyLinks([0,1,2,3])+'</div></section>';
+}
+const txState={k:'07',index:6,view:0,page:0,id:-1,base:0,keyword:'',subset:'all'};
+let activeMap,activeGroup,shownIds,activeDetail;
+const percentOf=(n,d)=>d?(100*n/d).toFixed(1).replace(/\.0$/,'')+'%':'—';
+const txCheck=(op,name,cl,flag,attrs='')=>btn(op,name,cl,'aria-pressed="'+flag+'" '+attrs);
+const txEmpty=(s)=>'<div class="txEmpty">'+esc(s)+btn('txReset','清除筛选','btn')+'</div>';
+function txHead(){
+ const info=makeIndex(),n=info.reduce((sum,d)=>sum+d.groups.filter(g=>g.ids.size).length,0);
+ return '<div class="txTop"><div><h1>交易安排与创新</h1><p><b>'+db.cases.length+' 笔交易</b><i></i>'+info.length+' 个维度<i></i>'+n+' 类安排<i></i><span>数据发布 '+esc(releaseDate)+'</span></p></div><div class="txModes" role="group" aria-label="浏览方式">'+[['dimensions','安排统计'],['selection','创新精选 '+curatedMap.size],['cases','按案例']].map(([k,t])=>txCheck('lens:'+k,t,'txMode',k===lens)).join('')+'</div>'+btn('openShelf',shelfTitle(),'btn primary txShelf')+'</div>';
+}
+function txPage(){
+ return '<section class="txShell"><div class="txToolbar"><div class="txQuery">'+search('txQuery','搜公司、交易编号或条款',txState.keyword)+'</div><div class="txFilter">'+[['all','全部交易'],['chosen','仅看精选']].map(([key,t])=>txCheck('txFilter:'+key,t,'txPill',txState.subset===key)).join('')+'</div>'+btn('txNotes',icon('Info',15)+'统计口径','txLink txInfo')+'</div><div id="txPanel"></div></section>';
+}
+function txGallery(){
+ const pairs=[...curatedMap.entries()].sort((a,b)=>Number(isRq(b[0]))-Number(isRq(a[0])));
+ deskPage=pairs.map(p=>p[0]);return '<div class="txIntro">精选标准　<span>能讲清要解决的难题、两项以上安排如何配合，以及安排生效的条件。每项都可回查原文。</span></div><div class="txWall">'+pairs.map(([c,o],n)=>'<article class="txStory"><div><small>'+esc(researchMenu[o.dim][0])+'</small>　'+esc(short(c))+'</div><h2>'+esc(o.problem)+'</h2><p>'+esc(o.design)+'</p><footer>'+btn('txStudy:'+c.id,icon('Play',13)+(o===rqBrief?'五页讲解':'讲解本案'),'txLink')+btn('open:'+c.id,'查看详情'+icon('ArrowUpRight',14),'txLink')+'</footer></article>').join('')+'</div>';
+}
+function filteredDims(){
+ const words=lowerWords(txState.keyword);
+ return makeIndex().map(d=>{
+   const groups=d.groups.map(g=>{
+     const list=[...g.ids.values()].filter(t=>(txState.subset==='all'||curatedMap.has(t.c))&&words.every(w=>t.search.includes(w)));
+     return {...g,list:list.sort((a,b)=>Number(isRq(b.c))-Number(isRq(a.c))||Number(curatedMap.has(b.c))-Number(curatedMap.has(a.c))||a.c.id-b.c.id)};
+   }).filter(g=>g.list.length).sort((x,y)=>y.list.length-x.list.length||x.i-y.i);
+   return {...d,groups,n:new Set(groups.flatMap(g=>g.list.map(t=>t.c.id))).size};
+ });
+}
+function txRender(){
+ const dims=filteredDims(),s=txState;
+ activeMap=dims.find(d=>d.k===s.k&&d.n)||dims.find(d=>d.n);
+ const panel=$('#txPanel');
+ if(!activeMap){deskPage=[];activeGroup=activeDetail=null;shownIds=[];panel.innerHTML=txEmpty('没有匹配的交易。可尝试公司简称或条款关键词。');return}
+ const d=activeMap;s.k=d.k;
+ const g=activeGroup=d.groups.find(x=>x.i===s.index)||d.groups[0];s.index=g.i;
+ const n=s.base?db.cases.length:d.n;
+ const side='<aside class="txRail"><header><span>一级维度</span><span>笔数</span></header>'+dims.map(a=>txCheck('txDim:'+a.k,icon(topics[a.k][1],17)+'<span>'+esc(a.name)+'</span><b>'+a.n+'</b>','txDim',a.k===s.k,a.n?'':'disabled')).join('')+'</aside>';
+ const heading='<header class="txTitle"><div class="txOver">二级安排　/　'+d.groups.length+' 类</div><h2>'+esc(d.name)+'<span>'+d.n+' 笔</span></h2><p>'+esc(d.question)+'</p></header>';
+ const chart='<div class="txScale"><span>按交易去重</span><div>'+[s.keyword||s.subset!=='all'?'筛选样本':'本维度','全库'].map((x,i)=>txCheck('txBase:'+i,'占'+x,'txBase',s.base===i)).join('')+'</div></div><div class="txBars">'+d.groups.map(a=>{
+   const count=a.list.length,pc=percentOf(count,n);
+   return txCheck('txGroup:'+a.i,'<span>'+esc(a.name)+'</span><strong>'+count+'<small> 笔</small></strong><em>'+pc+'</em><span class="txTrack"><i style="width:'+pc+'"></i></span>','txBar',a.i===g.i,'aria-label="'+esc(a.name)+'，'+count+' 笔，占'+pc+'"');
+ }).join('')+'</div><footer class="txNotes"><span>分母为'+(s.base?'全库':'此维度可归类的')+' <b>'+n+'</b> 笔。每类按交易去重，一笔可以归入多类。</span></footer>';
+ const center='<section class="txStats">'+heading+chart+'</section>';
+ panel.innerHTML=side+center+'<section class="txExamples" id="txExamples">'+exampleList(g)+'</section>';
+}
+function txThirdType(t){
+ if(t.k==='07'&&t.i===6)return isRq(t.c)||/另行受让|受让上市公司老股/.test(t.parts[0].title)?'另行受让老股':'取得对价股份';
+ if(t.k==='07'&&t.i===2)return /弃权|放弃表决/.test(t.parts[0].title)?'弃权与恢复':'委托表决权';
+ return '';
+}
+function exampleList(g){
+ const s=txState,types=uniq(g.list.map(txThirdType));
+ if(!types[s.view-1])s.view=0;
+ const list=shownIds=s.view?g.list.filter(t=>txThirdType(t)===types[s.view-1]):g.list;
+ const lead='<div class="txExTitle"><div class="txOver">三级做法　/　'+g.list.length+' 笔案例</div><h2>'+esc(g.name)+'</h2></div>';
+ const subs=types.length>1?'<div class="txChoices">'+['全部',...types].map((t,i)=>txCheck('txType:'+i,t+' '+(i?g.list.filter(a=>txThirdType(a)===t).length:g.list.length),'txPill',i===s.view)).join('')+'</div>':'';
+ const size=5,pc=Math.ceil(list.length/size);s.page=Math.min(s.page,pc-1);
+ const sub=list.slice(s.page*size,s.page*size+size);
+ activeDetail=sub.find(t=>t.c.id===s.id)||sub[0];s.id=activeDetail.c.id;
+ const body=sub.map((t,idx)=>{
+   const c=t.c,chosen=curatedMap.has(c),sel=activeDetail===t;
+   const tag=chosen?'<small>精选</small>':'';
+   const name=short(c);
+   const main=txCheck('txItem:'+c.id,'<span class="txNum">'+String(1+s.page*size+idx).padStart(2,'0')+'</span><b>'+esc(name)+'</b>'+tag+'<span class="txTarget">'+esc(stock(c))+'</span>'+icon(sel?'ChevronUp':'ChevronDown',15),'txItem',sel,'title="'+esc(c.name)+'"');
+   return '<div class="txEntry'+(sel?' selected':'')+'">'+main+(sel?exampleCard(t):'')+'</div>';
+ }).join('');
+ const page=pc>1?'<div class="txPager">'+btn('txPage:-1',icon('ChevronLeft',17)+'上一页','txLink',s.page===0?'disabled':'')+'<span>'+(s.page+1)+' / '+pc+'</span>'+btn('txPage:1','下一页'+icon('ChevronRight',17),'txLink',s.page===pc-1?'disabled':'')+'</div>':'';
+ deskPage=list.map(t=>t.c);
+ return lead+subs+'<div class="txList">'+body+'</div>'+page;
+}
+function exampleCard(t){
+ const c=t.c,o=curatedMap.get(c),p=t.parts[0],rq=o===rqBrief&&t.k==='07'&&t.i===6;
+ const items=uniq(t.parts.map(a=>a.title).filter(x=>!regularTitle(x)));
+ const part=o&&o.dim===t.k&&(o!==rqBrief||rq);
+ const title=rq?'经营者留股，又拟入股上市公司':part?o.title:p.title;
+ const label=part?o.design:p.body;
+ let body='<h3>'+esc(title)+'</h3>';
+ if(rq)body+='<div class="txPath"><section><b>60%</b><span>荣旗控股标的</span></section><i>→</i><section><b>5.001%</b><span>蒋博拟受让老股</span></section><i>→</i><section><b>18 个月</b><span>过户后锁定</span></section></div><p>卖出 60% 股权的是吴晓兰。负责经营的蒋博保留 40%，约定以此担保履约。若完成协转，他还将持有荣旗股票，锁定期内不得减持或质押。</p><div class="txLife">标的已交割　·　协转已签约，过户待确认</div>';
+ else body+='<p>'+esc(label)+'</p>'+(part?'<p class="txTake"><b>分析　</b>'+esc(o.insight)+'</p>':'');
+ const rest=t.parts.filter((a,i)=>i&&!t.parts.slice(0,i).some(x=>x.body===a.body)&&a.body!==label);
+ if(rest.length)body+='<details><summary>同案其他条款 · '+rest.length+'</summary>'+rest.map(p=>'<p><b>'+esc(p.title)+'</b>　'+esc(p.body)+'</p>').join('')+'</details>';
+ const a=part?'txStudy:'+c.id:'txTalk';
+ return '<section class="txEntryBody">'+body+'<div class="txOp">'+btn(a,icon('Play',12)+(rq?'五页讲解':'讲解本项'),'txStart')+btn('open:'+c.id,'案例详情','txLink')+btn('txProof','条款依据','txLink')+queueBtn(c)+'</div>'+(rq?btn('txStudy:'+c.id+':4','与集友股份对照 · 18 个月和 36 个月'+icon('ArrowUpRight',14),'txCompare'):'')+'</section>';
+}
+function txExplain(){
+ show('安排统计口径','<section class="proof"><b>一级看维度，二级看做法分布，三级看个案条款</b><p>依据交易结构、专项明细、年度增补及条款标签归类。展示已披露或已约定的安排，具体履行状态以每笔交易的公告为准。常规交易参与统计。分组由规则自动识别，可能漏分或误分，可点击「条款依据」核对。</p><p>每个维度及每类均按交易去重。占本维度 = 本类笔数 ÷ 当前维度有归类依据的交易笔数。占全库始终使用全库 '+db.cases.length+' 笔为分母。搜索与精选筛选会同步改变各组笔数。</p><p>同一交易可以同时具备多个机制，各项占比之和可能超过 100%。未识别到条款不代表交易没有该项约定。样本来自已收录材料，不能代表全市场。</p></section><section class="proof"><b>控制权如何判定</b><p>根据控制权取得、变更、投票、派驻及保留的明确文字归类，不单凭持股比例推断。标的股东入股上市公司包括另签老股受让协议和明确披露卖方取得上市公司持股比例的对价股份。单纯提及发股支付不计入。</p><p>一笔收购及其后续安排归并在同一案例。按签约或披露统计，拟受让和已过户分开标注。</p></section><section class="proof"><b>哪些算创新精选</b><p>问题清晰、组合机制可以拆解、条款有原文依据，三项同时满足方可入选。精选为研究判断，既不等同于底表的初筛标签，也不代表市场首创。</p></section>',btn('close','返回','btn primary'));
+}
+function txProof(){
+ const t=activeDetail;if(!t)return;
+ const c=t.c,o=curatedMap.get(c),sources=uniq(t.parts.map(x=>x.url).concat([c.source?.url,o?.source])).filter(x=>/^https?:\/\//i.test(x));
+ show('条款依据','<div class="dim">'+esc(c.name)+'　·　'+esc(gTitle(t.k,t.i))+'</div>'+t.parts.map(p=>'<section class="proof"><b>'+esc(p.title)+'</b><p>'+esc(p.body)+'</p><p class="dim">'+esc(p.basis.replace(/^\d+ /,''))+'</p></section>').join('')+'<div class="txLinks">'+(o===rqBrief?keyLinks([0,1,2,3]):sources.map((url,i)=>src({v:i?'补充来源 '+i:'主来源',url})).join(''))+'</div>',btn('close','返回','btn primary'));
+}
+function txAction(op,a,b){
+ if(!op.startsWith('tx'))return false;
+ const s=txState;
+ if(op==='txNotes'){txExplain();return true}
+ if(op==='txStudy'){studyDeck(record(a),Number(b||0));return true}
+ if(op==='txProof'){txProof();return true}
+ if(op==='txTalk'){
+  const t=activeDetail;if(!t)return true;
+  const p=t.parts[0],c=t.c,k=t.k;
+  const d={k,tag:gTitle(k,t.i),point:true,heading:esc(p.title),title:p.title,fig:'generic',change:p.body,win:'',refs:t.refs,voice:c.name+'。'+p.title+'。'+p.body,fromTax:true};
+  openDeck([{c,d}],0,false);return true;
+ }
+ if(op==='txGo'){if(modal.open)modal.close();lens='dimensions';mode='discover';Object.assign(s,{k:a,index:Number(b),view:0,page:0,id:-1,keyword:'',subset:'all'});paint();return true}
+ if(op==='txReset'){Object.assign(s,{k:'07',index:6,view:0,id:-1,page:0,base:0,keyword:'',subset:'all'});paint(false);return true}
+ if(op==='txFilter'){s.subset=a;s.page=0;s.view=0;s.id=-1;paint(false);return true}
+ if(op==='txBase')s.base=Number(a);
+ if(op==='txDim')Object.assign(s,{k:a,index:-1,id:-1,page:0,view:0});
+ if(op==='txGroup')Object.assign(s,{index:Number(a),id:-1,page:0,view:0});
+ if(op==='txItem')s.id=Number(a);
+ if(op==='txPage'){s.page+=Number(a);s.id=-1}
+ if(op==='txType'){s.view=Number(a);s.page=0;s.id=-1}
+ txRender();
+ const small=window.innerWidth<1000;
+ if(small&&op==='txDim')$('.txStats')?.scrollIntoView?.({block:'start'});
+ if(small&&['txGroup','txPage'].includes(op))$('#txExamples')?.scrollIntoView?.({block:'start'});
+ if(op==='txItem'&&small)$('.txEntry.selected')?.scrollIntoView?.({block:'nearest'});
+ return true;
+}
+
 const publicReady=openPublicReader();
 
 </script>
