@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="ma-reader" content="ma-public-1">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-0Ei+McWhDOxI/s764ycyQi+EwOl6F6U139/c0y/S6iY='; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'self' https://qoknunszzucxoqrwmbuw.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jw2Ihs9krtv5mKhO7qFiyazjL/o4iPBPtrBR2eks84c='; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'self' https://qoknunszzucxoqrwmbuw.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>并购案例库 · 案例研究与创新图谱</title>
 <style>:root{color-scheme:light;--ink:#17263e;--mute:#647389;--lighter:#8b96a8;--line:#e2e7ee;--blue:#245ed5;--soft:#eef4ff;--deep:#111f36;--bg:#f5f7fa;--tone:#346fdb;--dark:#225ac7;--tint:#eaf2ff;--r:15px;--shadow:0 2px 4px #233c6205,0 5px 15px #233c6203}
@@ -4684,15 +4684,16 @@ const teamSession=(()=>{
     pane.scrollTop=0;
     pane.querySelector('[data-autofocus]')?.focus({preventScroll:true});
   }
+  const passwordHint='密码须为 6–128 位，同时包含英文字母和数字，首尾不能有空格。';
   function passwordField(member=false,optional=false){
     const title=optional?'新密码':'密码';
     return `<div class="tm-field">
       <div class="tm-row"><label for="tm-password">${title}</label>${optional?button('keepPassword','取消重设','tm-quiet'):''}</div>
-      <div class="tm-secret"><input id="tm-password" type="password" name="password" ${optional?'':'required'} autocomplete="${member?'new-password':'current-password'}" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="${member?(optional?'留空保留原密码':'至少 15 个字符'):'请输入密码'}" ${member?'aria-describedby="tm-password-help"':''}>
+      <div class="tm-secret"><input id="tm-password" type="password" name="password" ${optional?'':'required'} autocomplete="${member?'new-password':'current-password'}" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="${member?(optional?'留空保留原密码':'至少 6 位，需包含字母和数字'):'请输入密码'}" ${member?'aria-describedby="tm-password-help"':''}>
       ${button('visibility','显示','tm-quiet','aria-label="显示密码" aria-controls="tm-password"')}</div>
       ${member?`<div class="tm-tools">${button('generate','随机生成','tm-light')}${button('copyPassword',teamIcon('Copy')+'复制密码','tm-quiet')}</div>
         <small role="status" id="tm-copy-result"></small>
-        <small id="tm-password-help">15–128 个字符，首尾不能有空格。保存后无法查看密码，请提前复制并私下告知本人。${optional?'重设后，旧密码和原登录会话立即失效。':''}</small>`:''}
+        <small id="tm-password-help">${passwordHint}保存后无法查看，请提前复制并私下告知本人。${optional?'重设后，旧密码和原登录会话立即失效。':''}</small>`:''}
     </div>`;
   }
   function showLogin(){
@@ -4968,7 +4969,12 @@ const teamSession=(()=>{
       const password=data.get('password');
       if(login||!id||!editable(id)?.active||password){
         const size=Array.from(password||'').length;
-        if(size<15||size>128||password!==password.trim())throw Error('密码须为 15–128 个字符，首尾不能有空格。');
+        const invalid=size<6||size>128||password!==password.trim()||password.includes('\0');
+        if(login){
+          if(invalid)throw Error('请检查账号和密码。');
+        }else if(invalid||!/[A-Za-z]/.test(password)||!/[0-9]/.test(password)){
+          throw Error(passwordHint);
+        }
         payload.password=password;
       }
       if(login)return signIn(payload);
