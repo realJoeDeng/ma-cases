@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="ma-reader" content="ma-public-1">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-vmnlPp5h3hNUP1Ib5udHbyqLqOxYr0205nrvYjtj9fw='; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'self' https://qoknunszzucxoqrwmbuw.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-0Ei+McWhDOxI/s764ycyQi+EwOl6F6U139/c0y/S6iY='; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'self' https://qoknunszzucxoqrwmbuw.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>并购案例库 · 案例研究与创新图谱</title>
 <style>:root{color-scheme:light;--ink:#17263e;--mute:#647389;--lighter:#8b96a8;--line:#e2e7ee;--blue:#245ed5;--soft:#eef4ff;--deep:#111f36;--bg:#f5f7fa;--tone:#346fdb;--dark:#225ac7;--tint:#eaf2ff;--r:15px;--shadow:0 2px 4px #233c6205,0 5px 15px #233c6203}
@@ -1586,7 +1586,7 @@ body:has(.caseReader) #foot{background:white}
 .tm-light:hover{background:#e0ebfa}
 .tm-who{margin-bottom:18px}
 .tm-row+.tm-member,.tm-row+.tm-comment{margin-top:15px}
-.tm-member{padding:14px 0;border-top:1px solid var(--stroke);display:grid;grid-template-columns:minmax(0,1fr) 100px 60px;font-size:15px}
+.tm-member{padding:14px 0;border-top:1px solid var(--stroke);display:grid;grid-template-columns:minmax(0,1fr) 100px 88px;font-size:15px}
 .tm-person{min-width:0;overflow-wrap:anywhere}
 #tm-panel small,.tm-self,#tm-panel .tm-sub,.tm-by,.tm-topic,.tm-actions>span,.tm-empty>span{color:var(--muted);font-size:14px;font-weight:400;line-height:1.65}
 #tm-panel small{display:block;margin-top:3px}
@@ -1636,11 +1636,25 @@ body:has(.caseReader) #foot{background:white}
 .tm-pin:hover,.tm-pin:focus-visible,.tm-pulse{background:#b74b18;box-shadow:0 0 0 7px #e9833b44;z-index:10001}
 .presenting #tm-dock{bottom:auto;top:75px;right:18px}
 body:has(#tm-stage) #foot{padding-bottom:70px}
-@media(max-width:590px){.tm-inner{padding:17px}.tm-header{padding:12px 12px 12px 17px}.tm-member{grid-template-columns:minmax(0,1fr) 75px 51px;gap:6px;font-size:14px}#tm-panel small{font-size:13px}.tm-btn{padding-inline:9px}.tm-tab{padding:0}.tm-actions>span{font-size:12px}.tm-tabs{gap:12px}#tm-dock{right:12px;bottom:max(12px,env(safe-area-inset-bottom))}.tm-inverse{min-height:36px}.tm-choice{padding:9px}}
-#tm-panel .tm-check{font-size:13px;color:#64758b;padding-top:16px;margin-top:17px;border-top:1px solid var(--stroke)}
-#tm-panel .tm-check:only-child{margin-top:0}
-#tm-panel [data-tm="activate"]{min-height:40px}
-#tm-panel #tm-invite-url,#tm-panel #tm-invite-code{font-size:14px;letter-spacing:0}
+@media(max-width:590px){.tm-inner{padding:17px}.tm-header{padding:12px 12px 12px 17px}.tm-member{grid-template-columns:minmax(0,1fr) 75px 76px;gap:6px;font-size:14px}#tm-panel small{font-size:13px}.tm-btn{padding-inline:9px}.tm-tab{padding:0}.tm-actions>span{font-size:12px}.tm-tabs{gap:12px}#tm-dock{right:12px;bottom:max(12px,env(safe-area-inset-bottom))}.tm-inverse{min-height:36px}.tm-choice{padding:9px}}
+#tm-panel .tm-lead{font-size:14px;color:var(--muted);margin:0 0 18px}
+#tm-login-form .tm-primary{min-height:46px;width:100%;font-size:16px}
+#tm-login-form .tm-field:last-of-type{margin-bottom:21px}
+.tm-alternate{text-align:center;border-top:1px solid var(--stroke);margin-top:20px;padding-top:12px}
+#tm-panel .tm-check{text-align:center;font-size:12px;color:#65778e;margin-top:4px}
+#tm-panel .tm-secret{position:relative;margin-top:7px}
+#tm-panel .tm-secret input{margin:0;padding-right:68px}
+.tm-secret .tm-btn{position:absolute;right:5px;top:50%;transform:translateY(-50%);padding-inline:11px;min-height:36px}
+.tm-tools{display:flex;align-items:center;gap:5px;margin:9px 0 8px}
+.tm-tools .tm-btn,#tm-panel [data-tm="keepPassword"]{min-height:34px;font-size:13px;padding-block:6px}
+#tm-panel #tm-member-form .tm-field small{font-size:13px;margin-top:6px;line-height:1.55}
+#tm-panel #tm-copy-result{color:#18644f}
+#tm-panel #tm-copy-result:empty{display:none}
+#tm-panel small.tm-wait{color:#9b5911}
+.tm-keep{font-size:15px;font-weight:600;background:#f5f8fc;border-radius:9px;padding:11px 13px;margin-bottom:17px}
+#tm-panel .tm-keep small{font-size:13px}
+#tm-panel .tm-btn:focus-visible{outline:3px solid #7facf5;outline-offset:2px}
+@media(max-width:370px){#tm-panel .tm-keep{padding:10px;gap:6px}.tm-member .tm-btn{padding-inline:6px}}
 
 </style>
 </head>
@@ -4602,20 +4616,19 @@ const teamSession=(()=>{
   const roles={owner:'超级管理员',admin:'管理员',member:'一般账号'};
   let me=null,members=[],notes=[],marking=false,pinsOn=true,pending=null,filter='here',active=0,historyPin=0;
   let pane,stage,toolbar,markers,raf=0,sending=false,busy=false,version=0;
-  const openLogin=location.hash==='#login';
+  function takeLoginRoute(){
+    if(location.hash!=='#login'&&!/^#activate(?:=|$)/.test(location.hash))return false;
+    try{history.replaceState(history.state,'',location.pathname+location.search)}
+    catch{location.replace(location.pathname+location.search);return false}
+    return true;
+  }
+  const openLogin=takeLoginRoute();
   let prepared=null;
   const originalParams=location.search,originalHash=/^#note-\d+$/.test(location.hash)?location.hash:'';
   const entryURL=location.origin+location.pathname;
   const tokenKey='ma-cases:session:v1';
   const offline='团队登录尚未开放，公开案例可正常阅读。';
-  let token='',observing=false,activation='',issued='',authenticating=false;
-  function takeInvite(){
-    if(!location.hash?.startsWith('#activate='))return '';
-    const code=location.hash.slice('#activate='.length);
-    try{history.replaceState(history.state,'',location.pathname+location.search)}catch{location.replace(location.pathname+location.search);return ''}
-    try{return decodeURIComponent(code).trim().slice(0,256)}catch{return ''}
-  }
-  activation=takeInvite();
+  let token='',observing=false,authenticating=false;
   const enabled=()=>typeof TEAM_API==='string'&&TEAM_API.length>0;
   function saveToken(value){
     token=value;
@@ -4635,14 +4648,14 @@ const teamSession=(()=>{
   }
   function reset(){
     version++;saveToken('');
-    me=null;members=[];notes=[];pending=null;issued='';activation='';marking=false;active=0;historyPin=0;
+    me=null;members=[];notes=[];pending=null;marking=false;active=0;historyPin=0;
     document.documentElement.classList.remove('tm-pick');
     if(pane?.open)pane.close();
     pane?.replaceChildren();stage?.remove();stage=toolbar=markers=null;refreshIdentity();
   }
   async function request(area,body){
     if(!enabled())throw Error(offline);
-    const isAuth=area==='options'||area==='verify';
+    const isAuth=area==='options'||area==='verify'||area==='password';
     const session=token;
     if(!isAuth&&!session)throw Error('请先登录。');
     const headers=body?{'Content-Type':'application/json'}:{};
@@ -4665,23 +4678,33 @@ const teamSession=(()=>{
     else notice(msg,true);
   }
   function openPane(title,content,wide=false){
-    issued='';
     pane.className=wide?'tm-wide':'';
     pane.innerHTML=`<div class="tm-header"><h2 id="tm-title">${title}</h2>${button('close',icon('X',20),'tm-quiet','aria-label="关闭"')}</div><div class="tm-inner">${content}<div class="tm-error" role="alert"></div></div>`;
     if(!pane.open)pane.showModal();
     pane.scrollTop=0;
     pane.querySelector('[data-autofocus]')?.focus({preventScroll:true});
   }
-  function showLogin(code=''){
+  function passwordField(member=false,optional=false){
+    const title=optional?'新密码':'密码';
+    return `<div class="tm-field">
+      <div class="tm-row"><label for="tm-password">${title}</label>${optional?button('keepPassword','取消重设','tm-quiet'):''}</div>
+      <div class="tm-secret"><input id="tm-password" type="password" name="password" ${optional?'':'required'} autocomplete="${member?'new-password':'current-password'}" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="${member?(optional?'留空保留原密码':'至少 15 个字符'):'请输入密码'}" ${member?'aria-describedby="tm-password-help"':''}>
+      ${button('visibility','显示','tm-quiet','aria-label="显示密码" aria-controls="tm-password"')}</div>
+      ${member?`<div class="tm-tools">${button('generate','随机生成','tm-light')}${button('copyPassword',teamIcon('Copy')+'复制密码','tm-quiet')}</div>
+        <small role="status" id="tm-copy-result"></small>
+        <small id="tm-password-help">15–128 个字符，首尾不能有空格。保存后无法查看密码，请提前复制并私下告知本人。${optional?'重设后，旧密码和原登录会话立即失效。':''}</small>`:''}
+    </div>`;
+  }
+  function showLogin(){
     if(!enabled())return openPane('团队登录',`<p class="tm-sub">${offline}</p>${button('close','继续阅读','tm-primary')}`);
-    if(me||token)return openPane('已登录团队账号',`<p class="tm-sub">若要激活其他账号，请先退出登录，再重新打开邀请链接。</p>${button('logout','退出登录','tm-light')}`);
-    if(!window.isSecureContext||!window.PublicKeyCredential||!navigator.credentials?.get||!navigator.credentials.create){
-      return openPane('团队登录','<p class="tm-sub">请使用最新版 Safari、Chrome 或 Edge，在并购案例库的 HTTPS 网址登录。</p>');
-    }
-    if(code)return showActivation(code);
-    openPane('团队登录',`<p class="tm-sub">用设备上保存的通行密钥登录。在 Mac 上，按提示使用触控 ID 或系统解锁。</p>
-      ${button('signin',teamIcon('LockKeyhole')+'使用通行密钥登录','tm-primary','style="width:100%;min-height:44px" data-autofocus')}
-      <div class="tm-row" style="margin-top:18px"><span style="font-size:14px">首次加入小组？</span>${button('activate','输入激活码','tm-light')}</div>
+    if(me||token)return openPane('已登录团队账号',`<p class="tm-sub">如需切换账号，请先退出登录。</p>${button('logout','退出登录','tm-light')}`);
+    openPane('团队登录',`<form id="tm-login-form" method="post" action="about:blank">
+      <p class="tm-lead">使用超级管理员分配的账号和密码登录。</p>
+      <label class="tm-field">账号<input data-autofocus required name="username" autocomplete="username" spellcheck="false" autocapitalize="none" autocorrect="off" placeholder="请输入登录账号"></label>
+      ${passwordField()}
+      <button type="submit" class="tm-btn tm-primary">登录</button>
+      </form>
+      <div class="tm-alternate">${button('signin',teamIcon('LockKeyhole')+'超级管理员 · 通行密钥登录','tm-quiet')}</div>
       <div id="tm-check" class="tm-check" role="status">正在连接账号服务…</div>`);
     const label=pane.querySelector('#tm-check');
     // Fetch the login challenge while the user reads the prompt, so that
@@ -4698,13 +4721,6 @@ const teamSession=(()=>{
       return null;
     });
   }
-  function showActivation(code=''){
-    openPane('激活账号',`<form id="tm-activate-form" autocomplete="off">
-      <p class="tm-sub">首次激活时，请按设备提示创建通行密钥。此后可直接登录。</p>
-      <label class="tm-field">一次性激活码<input type="password" name="code" required maxlength="256" placeholder="粘贴收到的激活码" autocomplete="off" spellcheck="false" autocapitalize="none" ${code?'':'data-autofocus'}></label>
-      <div class="tm-actions">${button('login','返回登录','tm-quiet')}<button type="submit" class="tm-btn tm-primary" ${code?'data-autofocus':''}>激活账号</button></div></form>`);
-    if(code)pane.querySelector('[name="code"]').value=code;
-  }
   // Prefer native JSON support. Safari versions without it need ArrayBuffers.
   function decode64(s){
     const raw=atob(s.replace(/-/g,'+').replace(/_/g,'/').padEnd(Math.ceil(s.length/4)*4,'='));
@@ -4715,50 +4731,41 @@ const teamSession=(()=>{
     for(const c of new Uint8Array(buffer))raw+=String.fromCharCode(c);
     return btoa(raw).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
   }
-  function publicOptions(options,create){
-    const method=create?'parseCreationOptionsFromJSON':'parseRequestOptionsFromJSON';
-    if(typeof PublicKeyCredential[method]==='function')return PublicKeyCredential[method](options);
+  function publicOptions(options){
+    if(typeof PublicKeyCredential.parseRequestOptionsFromJSON==='function')return PublicKeyCredential.parseRequestOptionsFromJSON(options);
     const out={...options,challenge:decode64(options.challenge)};
-    if(create)out.user={...options.user,id:decode64(options.user.id)};
-    for(const key of ['allowCredentials','excludeCredentials']){
-      if(options[key])out[key]=options[key].map(item=>({...item,id:decode64(item.id)}));
-    }
+    if(options.allowCredentials)out.allowCredentials=options.allowCredentials.map(item=>({...item,id:decode64(item.id)}));
     return out;
   }
-  function wireCredential(cred,create){
+  function wireCredential(cred){
     if(typeof cred.toJSON==='function')return cred.toJSON();
-    const r=cred.response,response={clientDataJSON:encode64(r.clientDataJSON)};
-    if(create){
-      response.attestationObject=encode64(r.attestationObject);
-      if(r.getTransports)response.transports=r.getTransports();
-    }else{
-      response.authenticatorData=encode64(r.authenticatorData);
-      response.signature=encode64(r.signature);
-      if(r.userHandle)response.userHandle=encode64(r.userHandle);
-    }
+    const r=cred.response,response={clientDataJSON:encode64(r.clientDataJSON),authenticatorData:encode64(r.authenticatorData),signature:encode64(r.signature)};
+    if(r.userHandle)response.userHandle=encode64(r.userHandle);
     return {id:cred.id,rawId:encode64(cred.rawId),type:cred.type,response,clientExtensionResults:cred.getClientExtensionResults?.()||{},authenticatorAttachment:cred.authenticatorAttachment||undefined};
   }
-  async function signIn(code){
+  async function passkey(){
+    if(!window.isSecureContext||!window.PublicKeyCredential||!navigator.credentials?.get)throw Error('此设备暂不支持通行密钥。请使用支持通行密钥的浏览器打开正式网址。');
+    const cached=prepared;
+    prepared=null;
+    const challenge=cached&&Date.now()-cached.started<100000
+      ? (cached.value||await cached.wait)
+      : await request('options',{action:'login'});
+    if(!challenge)throw Error('暂时无法连接账号服务，请稍后再试。');
+    const publicKey=publicOptions(challenge.publicKey);
+    const credential=await navigator.credentials.get({publicKey});
+    if(!credential)throw Error('未能完成验证，请重试。');
+    return request('verify',{nonce:challenge.nonce,credential:wireCredential(credential)});
+  }
+  async function signIn(credentials){
     if(token||me||authenticating)return;
-    const create=code!==undefined;
-    if(create&&!code)throw Error('请填写激活码。');
     authenticating=true;
     try{
-      const cached=prepared;
-      prepared=null;
-      const challenge=!create&&cached&&Date.now()-cached.started<100000
-        ? (cached.value||await cached.wait)
-        : await request('options',create?{action:'register',code}:{action:'login'});
-      if(!challenge)throw Error('暂时无法连接账号服务，请稍后再试。');
-      const publicKey=publicOptions(challenge.publicKey,create);
-      const credential=create?await navigator.credentials.create({publicKey}):await navigator.credentials.get({publicKey});
-      if(!credential)throw Error('未能完成验证，请重试。');
-      const data=await request('verify',{nonce:challenge.nonce,credential:wireCredential(credential,create)});
+      const data=credentials?await request('password',credentials):await passkey();
       if(typeof data.token!=='string'||!data.token||!['member','admin','owner'].includes(data.me?.role))throw Error('登录验证未通过。');
       saveToken(data.token);me=data.me;
       pane.close();pane.replaceChildren();
       refreshIdentity();mountPins();
-      notice((create?'账号已激活':'已登录')+' · '+roles[me.role]);
+      notice('已登录 · '+roles[me.role]);
       if(canMark())await updateNotes(true);
     }finally{authenticating=false}
   }
@@ -4770,12 +4777,16 @@ const teamSession=(()=>{
   function showMembers(msg=''){
     if(me?.role!=='owner')return;
     const intro=`<div class="tm-row"><h3>小组成员 · ${members.length}</h3>${button('newMember',teamIcon('Plus')+'添加账号','tm-primary')}</div>`;
-    const list=members.map(m=>`<div class="tm-member">
-      <div class="tm-person"><strong>${esc(m.name)}</strong></div>
-      <div class="tm-person"><span>${roles[m.role]}</span><small class="${!m.enabled?'tm-stop':''}">${!m.enabled?'已停用':m.active?'已启用':'待激活'}</small></div>
-      ${m.role==='owner'||m.id===me.id?'<span class="tm-self">本人</span>':button('edit:'+m.id,'编辑','tm-light')}</div>`).join('');
-    openPane('账号管理',who()+intro+(msg?`<div class="tm-done">${esc(msg)}</div>`:'')+list+
-      `<p class="tm-sub">添加账号后，请将专属邀请链接私下发给对应成员。链接失效或更换设备后，可在「编辑」中重新发码。</p>`,true);
+    const list=members.map(m=>{
+      const owner=m.role==='owner'||m.id===me.id;
+      const pendingPassword=!owner&&!m.active;
+      return `<div class="tm-member">
+        <div class="tm-person"><strong>${esc(m.name)}</strong>${m.username?`<small>${esc(m.username)}</small>`:''}</div>
+        <div class="tm-person"><span>${roles[m.role]}</span><small class="${!m.enabled?'tm-stop':pendingPassword?'tm-wait':''}">${!m.enabled?'已停用':pendingPassword?'待设置密码':'已启用'}</small></div>
+        ${owner?'<span class="tm-self">本人</span>':button('edit:'+m.id,pendingPassword?'设置密码':'编辑',pendingPassword?'tm-light':'tm-quiet')}</div>`;
+    }).join('');
+    openPane('账号管理',who()+intro+(msg?`<div class="tm-done" role="status">${esc(msg)}</div>`:'')+list+
+      `<p class="tm-sub">成员可直接用你分配的账号和密码登录。忘记密码时，可在「编辑」中重设。</p>`,true);
   }
   async function account(){
     if(!me)return showLogin();
@@ -4788,44 +4799,68 @@ const teamSession=(()=>{
   function editable(id){
     return me?.role==='owner'&&members.find(m=>m.id===id&&m.role!=='owner'&&m.id!==me.id);
   }
+  const keepPassword=()=>`<div class="tm-row tm-keep"><span>登录密码<small>已设置，本次不修改</small></span>${button('changePassword','重设密码','tm-light')}</div>`;
   function memberForm(id){
     const m=id&&editable(id);
     if(me?.role!=='owner'||id&&!m)return;
-    openPane(m?'编辑账号':'添加账号',`<form id="tm-member-form" data-member="${esc(m?.id)}">
-      <label class="tm-field">姓名或称呼<input data-autofocus required name="name" autocomplete="off" maxlength="40" value="${esc(m?.name)}" placeholder="填写小组成员称呼"></label>
+    openPane(m?(m.active?'编辑账号':'设置密码'):'添加账号',`<form id="tm-member-form" method="post" action="about:blank" autocomplete="off" data-member="${esc(m?.id||'')}">
+      <label class="tm-field">姓名或称呼<input ${!m||m.active?'data-autofocus':''} required name="name" autocomplete="off" maxlength="40" value="${esc(m?.name||'')}" placeholder="填写小组成员称呼"></label>
+      <label class="tm-field">登录账号<input ${m&&!m.active?'data-autofocus':''} required name="username" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" value="${esc(m?.username||'')}" placeholder="例如 zhang.san">
+        <small>3–32 位，可用英文字母、数字、点、下划线和短横线，不区分大小写。</small></label>
+      <div id="tm-member-secret">${m?.active?keepPassword():passwordField(true)}</div>
       <fieldset><legend>账号角色</legend>${['member','admin'].map(role=>`<label class="tm-choice"><input type="radio" name="role" value="${role}" ${(m?.role||'member')===role?'checked':''}><span><strong>${roles[role]}</strong><small>${role==='admin'?'阅读案例，查看、添加、回复和处理批注':'阅读案例和使用讲解功能，无法查看批注'}</small></span></label>`).join('')}</fieldset>
-      ${m?`<label class="tm-choice tm-enabled"><input name="enabled" type="checkbox" ${m.enabled?'checked':''}><span><strong>启用账号</strong><small>取消勾选后停用，历史批注保留。</small></span></label>${m.enabled?button('resetAsk:'+m.id,teamIcon('RotateCcw')+'重新发码','tm-light'):''}`:''}
-      <div class="tm-actions">${button('members','取消','tm-quiet')}<button class="tm-btn tm-primary" type="submit">${m?'保存修改':'生成邀请链接'}</button></div></form>`);
+      ${m?`<label class="tm-choice tm-enabled"><input name="enabled" type="checkbox" ${m.enabled?'checked':''}><span><strong>启用账号</strong><small>取消勾选后停用，历史批注保留。</small></span></label>`:''}
+      <div class="tm-actions">${button('members','取消','tm-quiet')}<button class="tm-btn tm-primary" type="submit">${m?'保存修改':'创建账号'}</button></div></form>`);
   }
-  function confirmReset(id){
-    const m=editable(id);if(!m?.enabled)return;
-    openPane('确认重新发码？',`<p class="tm-sub">将为「${esc(m.name)}」生成新的激活码。原通行密钥、邀请链接和登录状态将立即失效，成员需重新激活账号。未保存的编辑不会生效。</p>
-      <div class="tm-actions">${button('edit:'+m.id,'取消','tm-quiet')}${button('reset:'+m.id,'确认重新发码','tm-primary')}</div>`);
+  function changePassword(change){
+    const form=pane.querySelector('#tm-member-form');
+    if(!form||!editable(form.dataset.member)?.active)return;
+    form.querySelector('#tm-member-secret').innerHTML=change?passwordField(true,true):keepPassword();
+    form.querySelector(change?'#tm-password':'[data-tm="changePassword"]').focus();
+  }
+  function passwordVisible(show){
+    const field=pane.querySelector('#tm-password'),toggle=pane.querySelector('[data-tm="visibility"]');
+    if(!field||!toggle)return;
+    field.type=show?'text':'password';
+    toggle.textContent=show?'隐藏':'显示';
+    toggle.setAttribute('aria-label',toggle.textContent+'密码');
+  }
+  function generatePassword(){
+    const field=pane.querySelector('#tm-member-form #tm-password');
+    if(!field||me?.role!=='owner')return;
+    const groups=['ABCDEFGHJKLMNPQRSTUVWXYZ','abcdefghijkmnopqrstuvwxyz','23456789','!@#$%*-_+'];
+    const chars=groups.join('');
+    let value;
+    do{
+      value='';
+      while(value.length<18){
+        for(const b of crypto.getRandomValues(new Uint8Array(32))){
+          if(b<256-256%chars.length)value+=chars[b%chars.length];
+          if(value.length===18)break;
+        }
+      }
+    }while(!groups.every(group=>[...value].some(ch=>group.includes(ch))));
+    field.value=value;
+    pane.querySelector('#tm-copy-result').textContent='已生成 18 位随机密码。';
+  }
+  async function copyPassword(){
+    const field=pane.querySelector('#tm-member-form #tm-password'),result=pane.querySelector('#tm-copy-result');
+    if(!field||me?.role!=='owner')return;
+    if(!field.value)throw Error('请先输入或生成密码。');
+    try{
+      await navigator.clipboard.writeText(field.value);
+      result.textContent='已复制密码，请妥善保管。';
+    }catch{
+      passwordVisible(true);field.focus();field.select();
+      result.textContent='浏览器无法自动复制，请手动复制选中的密码。';
+    }
   }
   async function writeMember(payload){
     if(me?.role!=='owner'||(payload.id&&!editable(payload.id)))return;
     const data=await request('members',payload);
     members=data.members;
-    if(payload.action==='edit')return showMembers('账号已更新。');
-    if(!data.invite||typeof data.invite!=='string')return showMembers('激活码获取失败，请选择对应成员重新发码。');
-    const name=payload.action==='add'?payload.name:editable(payload.id)?.name;
-    openPane('邀请成员',`<p class="tm-sub">仅限「${esc(name)}」本人使用。激活码仅显示一次，24 小时内有效。请单独发送链接或激活码。</p>
-      <label class="tm-field">邀请链接<input readonly autocomplete="off" spellcheck="false" id="tm-invite-url"></label>
-      <label class="tm-field">一次性激活码<input readonly autocomplete="off" spellcheck="false" id="tm-invite-code"></label>
-      <div class="tm-row">${button('copyLink',teamIcon('Copy')+'复制邀请链接','tm-primary')}${button('copyCode','复制激活码','tm-light')}</div>
-      <div class="tm-actions"><span role="status" id="tm-copy-result"></span>${button('members','完成','tm-quiet')}</div>`);
-    issued=data.invite;
-    pane.querySelector('#tm-invite-url').value=entryURL+'#activate='+encodeURIComponent(issued);
-    pane.querySelector('#tm-invite-code').value=issued;
-  }
-  async function copyInvite(link){
-    if(!issued||me?.role!=='owner')return;
-    const field=pane.querySelector(link?'#tm-invite-url':'#tm-invite-code');
-    const status=pane.querySelector('#tm-copy-result');
-    try{
-      await navigator.clipboard.writeText(field.value);
-      status.textContent=link?'已复制邀请链接。':'已复制激活码。';
-    }catch{field.focus();field.select();status.textContent='请手动复制选中内容。'}
+    const action=payload.action==='add'?'账号已创建':payload.password?'密码已保存':'账号已更新';
+    showMembers(action+' · '+payload.username);
   }
   function ctx(){
     const c=pinContext();
@@ -4925,10 +4960,20 @@ const teamSession=(()=>{
   }
   async function submit(form){
     const data=new FormData(form);
-    if(form.id==='tm-activate-form')return signIn(data.get('code').trim());
-    if(form.id==='tm-member-form'){
-      const id=form.dataset.member;
-      const payload={name:data.get('name'),role:data.get('role')};
+    if(form.id==='tm-login-form'||form.id==='tm-member-form'){
+      const login=form.id==='tm-login-form',id=form.dataset.member;
+      const username=(data.get('username')||'').trim();
+      if(!/^[a-zA-Z0-9._-]{3,32}$/.test(username))throw Error('账号须为 3–32 位，只能使用英文字母、数字、点、下划线和短横线。');
+      const payload={username:username.toLowerCase()};
+      const password=data.get('password');
+      if(login||!id||!editable(id)?.active||password){
+        const size=Array.from(password||'').length;
+        if(size<15||size>128||password!==password.trim())throw Error('密码须为 15–128 个字符，首尾不能有空格。');
+        payload.password=password;
+      }
+      if(login)return signIn(payload);
+      payload.name=data.get('name').trim();payload.role=data.get('role');
+      if(!payload.name)throw Error('请填写姓名或称呼。');
       if(id)Object.assign(payload,{action:'edit',id,enabled:data.has('enabled')});
       else payload.action='add';
       return writeMember(payload);
@@ -4947,13 +4992,13 @@ const teamSession=(()=>{
       case 'newMember':memberForm();break;
       case 'edit':memberForm(id);break;
       case 'login':return showLogin();
-      case 'activate':return showActivation();
       case 'signin':return signIn();
       case 'logout':return logout();
-      case 'resetAsk':return confirmReset(id);
-      case 'reset':return writeMember({action:'reset',id});
-      case 'copyLink':return copyInvite(true);
-      case 'copyCode':return copyInvite(false);
+      case 'visibility':return passwordVisible(pane.querySelector('#tm-password')?.type==='password');
+      case 'generate':return generatePassword();
+      case 'copyPassword':return copyPassword();
+      case 'changePassword':return changePassword(true);
+      case 'keepPassword':return changePassword(false);
       case 'pick':setPick(true);break;
       case 'cancel':setPick(false);break;
       case 'list':filter=openNotes().some(onPage)?'here':'all';showList();break;
@@ -4977,7 +5022,13 @@ const teamSession=(()=>{
   }
   function listen(){
     pane=document.createElement('dialog');pane.id='tm-panel';pane.dataset.pinIgnore='';pane.setAttribute('aria-labelledby','tm-title');document.body.append(pane);
-    pane.addEventListener('close',()=>{if(!pane.open){prepared=null;issued='';pending=null;pane.replaceChildren()}});
+    pane.addEventListener('close',()=>{if(!pane.open){prepared=null;pending=null;pane.replaceChildren()}});
+    pane.addEventListener('input',e=>{
+      if(e.target.id==='tm-password'){
+        const result=pane.querySelector('#tm-copy-result');
+        if(result)result.textContent='';
+      }
+    });
     pane.addEventListener('submit',e=>{e.preventDefault();task(()=>submit(e.target))});
     pane.addEventListener('cancel',e=>{if(sending)e.preventDefault()});
     window.addEventListener('keydown',e=>{
@@ -4998,10 +5049,7 @@ const teamSession=(()=>{
       e.preventDefault();e.stopImmediatePropagation();task(()=>perform(btn.dataset.tm));
     },true);
     window.addEventListener('hashchange',()=>{
-      const fromLink=takeInvite();
-      if(fromLink)showLogin(fromLink);
-      else if(location.hash==='#login'){
-        try{history.replaceState(history.state,'',location.pathname+location.search)}catch{}
+      if(takeLoginRoute()){
         if(me)account().catch(alertError);else showLogin();
       }
     });
@@ -5051,7 +5099,6 @@ const teamSession=(()=>{
     if(!libraryReady||typeof window.addEventListener!=='function'||typeof document.createElement!=='function')return;
     try{pinRestoreContext(originalParams)}catch{}
     listen();
-    const inviteOnArrival=activation;activation='';
     if(enabled()){
       try{token=sessionStorage.getItem(tokenKey)||''}catch{}
       const refresh=()=>{if(!document.hidden&&token)sync().catch(alertError)};
@@ -5064,9 +5111,7 @@ const teamSession=(()=>{
       setInterval(refresh,30000);
       if(token)await sync().catch(alertError);
     }
-    if(inviteOnArrival)showLogin(inviteOnArrival);
-    else if(openLogin){
-      try{history.replaceState(history.state,'',location.pathname+location.search)}catch{}
+    if(openLogin){
       if(me)await account().catch(alertError);else showLogin();
     }
   }
