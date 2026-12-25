@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow,noarchive">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-by8WG/QmKfcxbH4pWNlspa4l+vEeqN1vfv4sv1zxC5E=' 'sha256-FwsNtS1ABXeeIACAgn02vmmdb/eYSx4a0fjQvYrSZJI='; style-src 'unsafe-inline'; img-src data: blob:; connect-src https://qoknunszzucxoqrwmbuw.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-6tCIoJh9FXeIW8H1OuetMfu+S7DsNF9+ei5wSoKFtdQ=' 'sha256-FwsNtS1ABXeeIACAgn02vmmdb/eYSx4a0fjQvYrSZJI=' 'sha256-zx1E+FlwEbB9CaWeJRbxzKIWdx2VQimHbwZ4r+dc5vU='; style-src 'unsafe-inline'; img-src data: blob:; connect-src https://qoknunszzucxoqrwmbuw.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <title>团队登录 · 并购案例库</title>
 <style id="gateStyle">body:has(>#gate){margin:0;background:#fff}
 #gate,#gate *{box-sizing:border-box}
@@ -210,7 +210,7 @@
 <noscript>请启用 JavaScript 后登录并购案例库。</noscript>
 <script>(()=>{
   'use strict';
-  const api='https://qoknunszzucxoqrwmbuw.supabase.co/functions/v1/ma-team', digest='bQcDscq/LQC29c4Sj7+TR//KfXOH9dYWtmrXElvpmQw=', key='ma-cases:session:v1';
+  const api='https://qoknunszzucxoqrwmbuw.supabase.co/functions/v1/ma-team', digest=['bQcDscq/LQC29c4Sj7+TR//KfXOH9dYWtmrXElvpmQw=','ehzlRYpV2Lqf1lv9yEERnsCziX+rVv6TmM/5qJuyJxM='], key='ma-cases:session:v1';
   const el=id=>document.getElementById(id);
   const form=el('loginForm'),button=el('signIn'),owner=el('owner'),user=el('username'),password=el('password'),reveal=el('reveal'),message=el('error'),status=el('status');
   if(location.hash==='#login'||/^#activate(?:=|$)/.test(location.hash))history.replaceState(history.state,'',location.pathname+location.search);
@@ -300,8 +300,9 @@
     const wire=Uint8Array.from(atob(content),c=>c.charCodeAt(0));
     const stream=new Blob([wire]).stream().pipeThrough(new DecompressionStream('gzip'));
     const bytes=await new Response(stream).arrayBuffer();
-    if(check&&encode64(await crypto.subtle.digest('SHA-256',bytes))!==digest.replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')){
-      fail('页面已更新，请刷新浏览器后重新登录。');
+    if(check){
+      const hash=encode64(await crypto.subtle.digest('SHA-256',bytes));
+      if(!digest.some(d=>hash===d.replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')))fail('页面已更新，请刷新浏览器后重新登录。');
     }
     return JSON.parse(new TextDecoder().decode(bytes));
   }
